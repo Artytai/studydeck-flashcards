@@ -5,6 +5,7 @@ A lightweight, local-first flashcard study app inspired by the core flashcard wo
 
 ## Features
 
+- **Share sets:** copy a share link or download a portable set file. Recipients preview the cards and add their own independent copy without signing in. Only the deck title, questions, answers, and embedded pictures are included; personal progress and other decks stay private.
 - **Class folders and decks:** create, rename, and delete subjects and sets using the Manage menu. Deletion requires confirmation.
 - **Black theme:** true black background with muted copper highlights, plus light and system theme options. Your preference is saved in your browser.
 - **Practice tests:** multiple-choice and written recall, immediate scoring, and retry missed questions. Star cards, filter by status, shuffle, and reverse flashcards.
@@ -68,6 +69,17 @@ PDF/DOCX/OCR features load their libraries on demand from external CDNs and may 
 - **Study modes:** due cards, all cards, still-learning cards, or starred cards. Shuffle and reverse options are available. Practice tests are scored independently of spaced-review history.
 
 This is a simple spaced-review heuristic, not a validated memory-learning algorithm.
+
+## Share flashcard sets
+
+1. Select a deck and click **Share set** next to its title.
+2. Choose **Copy link** (or the device's Share option when available). Send the link to a friend.
+3. The recipient opens the link on StudyDeck, previews the set, chooses a class folder, and clicks **Save copy & study**. Alternatively, use **Import set** to paste a share link.
+4. For large or image-heavy decks, choose **Download set file** instead. Send the `.studydeck.json` file; the recipient opens StudyDeck, clicks **Import set**, and chooses the file.
+
+Sharing creates an independent snapshot. Existing decks are not overwritten; matching names get a numbered suffix. The recipient starts with fresh review progress. There is no shared live editing or account-based synchronization. Set files support up to 5,000 cards and 25 MiB of content; link length is capped at about 32,000 characters, and messaging apps may impose lower limits.
+
+**Privacy:** a share link contains the deck content in its URL fragment, not a server-stored ID. Links and files are not encrypted or revocable. Anyone who receives a copy can read or forward it. The website does not upload the shared set to GitHub or a sharing database.
 
 ## Deploy on GitHub Pages
 
