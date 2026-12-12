@@ -103,7 +103,7 @@
     <div class="footer-note">Images are stored in a reduced-size format to use less space. Data stays in this browser unless you export or share it. Browser storage can be cleared; export backups regularly.</div>
   </main>
 </div>
-<dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title"><div id="share-content"></div></dialog><input id="shared-set-file" type="file" accept=".json,.studydeck,application/json" hidden><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title"><div id="share-content"></div><input id="shared-set-file" type="file" accept=".json,.studydeck,application/json" hidden></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
 const KEY='studydeck_local_v1', DAY=86400000;
@@ -483,7 +483,7 @@ function renderBrowse(){const cards=allCards().filter(c=>(c.front+' '+c.back).to
 /* ---------- Portable set sharing, without accounts or server storage ---------- */
 const SHARE_FORMAT='studydeck-set',SHARE_VERSION=1,SHARE_HASH='#studydeck=1.',SHARE_MAX_BYTES=25*1024*1024,SHARE_MAX_CARDS=5000,SHARE_MAX_LINK=32000;
 const PUBLIC_APP_URL='https://artytai.github.io/studydeck-flashcards/';
-let shareState=null;
+let shareState=null,shareReady=false;
 function validateSharedSet(value){
  if(!value||value.format!==SHARE_FORMAT||value.version!==SHARE_VERSION||typeof value.name!=='string'||!value.name.trim()||value.name.length>80||!Array.isArray(value.cards)||!value.cards.length||value.cards.length>SHARE_MAX_CARDS)throw Error('Invalid or unsupported StudyDeck set. A set must contain 1–5,000 cards and a valid name.');
  const cards=value.cards.map((c,i)=>{
@@ -566,8 +566,8 @@ function renderShareDialog(){
   html+='<div class="actionrow"><button class="btn" data-action="download-shared-set">↧ Download set file</button></div><p class="share-note"><b>What is shared:</b> the deck title, questions, answers and embedded pictures only. Your stars, review history, class folders and other decks stay private. Anyone with the link or file can read and copy this snapshot. It is not encrypted, cannot be revoked, and does not update when you edit your original.</p>'+status;
  }else if(s.loading){html+='<p>Reading the shared set…</p>'+status}
  else if(s.payload){
-  const p=s.payload,preview=p.cards.slice(0,3).map(c=>'<div><strong>'+esc(c.front||'(Image / answer card)')+'</strong>'+(c.image?'<img src="'+esc(c.image)+'" alt="Shared card image">':'')+'<span>'+esc(c.back.length>300?c.back.slice(0,300)+'…':c.back)+'</span></div>').join('');
-  html+='<h3 style="margin:0 0 8px;overflow-wrap:anywhere">'+esc(p.name)+'</h3><div class="share-meta"><span>'+p.cards.length+' cards</span><span>New copy · no review history</span></div><div class="share-preview">'+preview+'</div>'+(p.cards.length>3?'<p class="tiny">Preview: first 3 of '+p.cards.length+' cards. All cards will be imported.</p>':'')+'<div class="field"><label for="shared-destination">Save to class folder</label><select id="shared-destination"><option value="">Shared sets (create if needed)</option>'+data.classes.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===classId?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></div><p>Your existing decks will not be overwritten. Review progress starts fresh.</p><div class="actionrow"><button class="btn primary" data-action="save-shared-copy">Save copy &amp; study</button><button class="btn" data-action="import-shared-set">Import another</button></div>'+status;
+  const p=s.payload,preview=p.cards.slice(0,3).map(c=>'<div><strong>'+esc(c.front?(c.front.length>300?c.front.slice(0,300)+'…':c.front):'(Image / answer card)')+'</strong>'+(c.image?'<img src="'+esc(c.image)+'" alt="Shared card image">':'')+'<span>'+esc(c.back.length>300?c.back.slice(0,300)+'…':c.back)+'</span></div>').join('');
+  html+='<h3 style="margin:0 0 8px;overflow-wrap:anywhere">'+esc(p.name)+'</h3><div class="share-meta"><span>'+p.cards.length+' cards</span><span>New copy · no review history</span></div><div class="share-preview">'+preview+'</div>'+(p.cards.length>3?'<p class="tiny">Preview: first 3 of '+p.cards.length+' cards. All cards will be imported with their full text.</p>':'')+'<div class="field"><label for="shared-destination">Save to class folder</label><select id="shared-destination"><option value="">Shared sets (create if needed)</option>'+data.classes.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===classId?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></div><p>Your existing decks will not be overwritten. Review progress starts fresh.</p><div class="actionrow"><button class="btn primary" data-action="save-shared-copy">Save copy &amp; study</button><button class="btn" data-action="import-shared-set">Import another</button></div>'+status;
  }else{
   html+='<p>Open a StudyDeck share link, paste one below, or upload a shared set file. This adds a deck without replacing your existing cards.</p><div class="field"><label for="incoming-share-link">Paste a share link</label><textarea id="incoming-share-link" rows="3" placeholder="https://…/#studydeck=1.…"></textarea></div><div class="actionrow"><button class="btn primary" data-action="read-shared-link">Open link</button><button class="btn" data-action="choose-shared-file">Choose set file</button></div>'+(s.error?'<p class="share-error" role="alert">'+esc(s.error)+'</p>':'')+status;
  }
@@ -635,6 +635,7 @@ function downloadSharedSet(){
  a.href=url;a.download=(s.payload.name.replace(/[^\p{L}\p{N}._-]+/gu,'-').replace(/^-+|-+$/g,'')||'flashcards')+'.studydeck.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);shareStatus('Set file downloaded. Send it to a friend; they can use Import set.');
 }
 async function checkIncomingShare(){
+ if(!shareReady)return;
  const hash=location.hash;if(!hash.startsWith('#studydeck='))return;
  if(gen.busy){toast('A shared set is ready. Finish the current import, then reopen the share link.');return}
  await readSharedLink(hash,hash);
@@ -658,7 +659,7 @@ function registerEvents(){document.addEventListener('click',e=>{const b=e.target
  $('share-dialog').addEventListener('close',()=>{if($('share-dialog').open)return;clearConsumedHash(shareState?.hash);shareState=null});window.addEventListener('hashchange',checkIncomingShare);
  $('export-btn').addEventListener('click',exportBackup);$('import-btn').addEventListener('click',()=>{if(gen.busy){toast('Finish or cancel the current import first.');return}$('restore-file').click()});
 }
-async function boot(){applyTheme();if(systemTheme?.addEventListener)systemTheme.addEventListener('change',()=>{if(prefs.theme==='system')applyTheme()});registerEvents();await openStorage();try{const loaded=storage?await storage.read():null;if(validData(loaded))data=loaded;else if(storage)save()}catch(e){toast('Could not read saved cards. Export is still available.')}chooseFallback();render();if(!storage)toast('Local saving is unavailable in this browser. Export backups to avoid losing cards.');await checkIncomingShare()}
+async function boot(){applyTheme();if(systemTheme?.addEventListener)systemTheme.addEventListener('change',()=>{if(prefs.theme==='system')applyTheme()});registerEvents();await openStorage();try{const loaded=storage?await storage.read():null;if(validData(loaded))data=loaded;else if(storage)save()}catch(e){toast('Could not read saved cards. Export is still available.')}chooseFallback();render();if(!storage)toast('Local saving is unavailable in this browser. Export backups to avoid losing cards.');shareReady=true;await checkIncomingShare()}
 boot();
 })();
 </script>
