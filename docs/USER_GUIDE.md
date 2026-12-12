@@ -21,13 +21,41 @@ The manual file importer accepts `.txt`, `.md`, and `.csv` for card pairs. Uploa
 1. Open the desired deck and select **Generate cards**.
 2. Paste lecture notes or upload supported files: PDF, DOCX, TXT, MD, CSV, or images including PNG/JPG/WEBP.
 3. The app extracts text. Check and correct the extracted text in the text area.
-4. Choose a maximum draft count (10, 30, or 60) and click **Generate drafts** if necessary.
+4. Choose a maximum draft count (10, 30, 60, 100, or 150) and click **Generate drafts** if necessary.
 5. Inspect the proposed front and back of each draft. Edit inaccurate wording and deselect unwanted drafts.
 6. Click **Save selected cards to deck** (the button displays the selected count).
 
 The card generator is rule-based and may produce few or imperfect cards from disconnected notes, complex formulas, charts, and drawings. For best results, provide complete factual sentences or clear `term: definition` pairs. OCR requires legible images; scanned PDF pages may be slower.
 
 Limits: up to 12 uploaded files per batch, 18 MB per file, and the first 16 pages of each PDF. Only English OCR is configured. Internet access is needed to load document/OCR readers when they are not already available.
+
+## Vocabulary import: up to 150 terms at once
+
+Use **Generate cards** when you have a vocabulary list. You can paste the list or upload TXT, MD, CSV, TSV, DOCX, PDF, or a readable image.
+
+Example input (one term per line):
+
+```text
+evaporation
+photosynthesis
+mitosis
+```
+
+Example input with your own definitions:
+
+```text
+evaporation: The process of a liquid turning into vapor
+photosynthesis | Light energy converted into chemical energy
+mitosis - Cell division resulting in two daughter cells
+```
+
+CSV with a `word,definition` header and tab-separated term/definition pairs are also supported. Definitions already provided in the file take precedence over dictionary results.
+
+After uploading, click **Generate vocabulary cards (up to 150)**. StudyDeck looks up English dictionary definitions for words without definitions. Lookups require an internet connection and send the searched terms (not your full notes) to dictionaryapi.dev. Unrecognized terms and failed lookups stay blank and unselected. Enter an accurate answer, check the card, then save.
+
+Each batch allows **150 unique vocabulary terms**. A 151-word list is rejected with an error so no terms are silently dropped. Duplicates within a list are skipped. The notes generator's maximum-card selector also offers 150 drafts.
+
+Dictionary meanings can differ from the terminology used in your class, especially for specialized science, legal, or historical terms. Confirm each answer against your lecture notes before saving.
 
 ## 4. Study and repeat
 
