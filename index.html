@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7fb">
+<meta name="theme-color" content="#000000">
 <title>StudyDeck — Flashcards that stick</title>
 <style>
-:root{color-scheme:light;--bg:#f5f7fb;--panel:#fff;--ink:#182237;--muted:#64748b;--line:#e1e6ef;--accent:#4c5bd4;--accent-light:#eef0ff;--good:#137657;--good-bg:#e6f6ee;--again:#a04a25;--again-bg:#fff0e7;--shadow:0 12px 32px rgba(25,39,72,.07)}
+:root{color-scheme:light;--bg:#f7f5f2;--panel:#fff;--ink:#25211f;--muted:#746d68;--line:#e6dfda;--accent:#a34e34;--accent-light:#faece5;--good:#137657;--good-bg:#e6f6ee;--again:#a04a25;--again-bg:#fff0e7;--shadow:0 12px 32px rgba(25,39,72,.07)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}.app{min-height:100vh;max-width:1500px;margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr)}.sidebar{padding:26px 18px;background:#fff;border-right:1px solid var(--line);min-height:100vh}.brand{display:flex;gap:10px;align-items:center;font-size:22px;letter-spacing:-.9px;font-weight:800;padding:0 11px 25px}.brandicon{width:31px;height:31px;display:grid;place-items:center;background:var(--accent);color:white;border-radius:10px;font-size:18px}.side-label{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:800;text-transform:uppercase;margin:15px 10px 7px}.side-link{display:flex;width:100%;align-items:center;gap:9px;padding:10px 11px;border:0;border-radius:10px;background:transparent;text-align:left;color:#344157;font-size:14px;font-weight:600}.side-link:hover{background:#f3f5fa}.side-link.active{background:var(--accent-light);color:#3e4aba}.side-link .count{margin-left:auto;color:var(--muted);font-size:11px;font-weight:700}.side-link .badge-dot{background:#eef1f7;border-radius:7px;width:25px;height:25px;display:grid;place-items:center;font-weight:750;color:#5a6782}.side-link.active .badge-dot{color:var(--accent);background:white}.nested{padding-left:12px}.sidebar .smallform{display:flex;gap:5px;margin:9px 5px 12px}.smallform input{min-width:0;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:12px;outline-color:var(--accent)}.smallform button{border:1px solid #cdd2f6;color:var(--accent);font-weight:800;background:var(--accent-light);border-radius:8px;padding:0 11px}.side-foot{padding:15px 10px 8px;border-top:1px solid var(--line);margin-top:25px;font-size:11px;color:var(--muted);line-height:1.6}.main{min-width:0;padding:38px clamp(18px,4vw,62px) 70px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.crumb{font-size:13px;font-weight:600;color:var(--muted)}.top-actions{display:flex;gap:9px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:11px 16px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font-weight:700;font-size:13px;line-height:1.1;min-height:41px}.btn:hover{filter:brightness(.98)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.good{background:var(--good-bg);color:var(--good);border-color:#bae9d3}.btn.again{background:var(--again-bg);color:var(--again);border-color:#f4cfb8}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;min-height:32px;font-size:12px}.btn.danger{color:#ad3535}.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:800;margin-bottom:8px}.hero h1{font-weight:820;letter-spacing:-1.3px;margin:0 0 8px;font-size:clamp(28px,3.6vw,40px)}.subtitle{color:var(--muted);font-size:14px;line-height:1.55;margin:0}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:27px 0 22px}.tab{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:750;padding:12px 17px;border-bottom:2px solid transparent}.tab.active{color:var(--accent);border-color:var(--accent)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:16px 18px}.stat .value{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.8px}.stat .label{font-size:12px;color:var(--muted);font-weight:650;margin-top:2px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.panel h2{font-size:17px;letter-spacing:-.3px;margin:0 0 8px}.panel p{font-size:13px;color:var(--muted);line-height:1.6}.start{text-align:center;padding:42px 20px}.start .illustration{font-size:45px;background:var(--accent-light);border-radius:21px;display:grid;place-items:center;width:84px;height:84px;margin:0 auto 18px}.start h2{font-size:22px}.start .buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:25px}.muted{color:var(--muted)}.studybox{max-width:800px;margin:auto}.study-meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:13px;color:var(--muted);font-size:12px;font-weight:750}.progress{height:7px;border-radius:8px;background:#edf0f7;overflow:hidden;margin-bottom:22px}.progress-inner{height:100%;background:#7d87e5;transition:width .2s}.flashcard{width:100%;height:300px;border-radius:18px;background:linear-gradient(160deg,#fff,#f8f9ff);border:1px solid #d7ddf2;box-shadow:0 14px 27px rgba(42,54,108,.08);position:relative;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--ink);flex-direction:column;gap:12px}.flashcard:hover{border-color:#aeb5e8}.flashcard .side{position:absolute;top:17px;left:19px;font-weight:800;font-size:10px;letter-spacing:1.3px;color:#727eb1;text-transform:uppercase}.flashcard .hint{position:absolute;bottom:14px;font-size:11px;color:#8c95ad}.flashcard .question{font-size:clamp(18px,2.3vw,25px);font-weight:750;line-height:1.45;overflow:auto;white-space:pre-wrap;max-height:88%;overflow-wrap:anywhere}.flashcard img{max-height:160px;max-width:100%;object-fit:contain;border-radius:8px}.grading{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}.grading .btn{min-width:148px}.feedback{text-align:center;margin:15px 0 0;font-size:12px;color:var(--muted)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-size:12px;font-weight:800;color:#4b5872}.field input,.field textarea,.field select{width:100%;min-width:0;padding:12px;border:1px solid #d9dfea;border-radius:10px;outline-color:var(--accent);font-size:13px;background:white;color:var(--ink)}.field textarea{resize:vertical;min-height:110px;line-height:1.5}.field .help{font-size:11px;color:var(--muted);line-height:1.5}.actionrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.dropzone{margin:15px 0;border:1.5px dashed #b9c1e5;border-radius:12px;text-align:center;background:#fafbff;padding:23px 12px;color:#66718d;font-size:12px}.dropzone.drag{background:#edf0ff;border-color:var(--accent)}.dropzone input{display:none}.dropzone strong{color:var(--accent);cursor:pointer}.preview-note{background:#f6f8fb;padding:12px;border-radius:9px;color:#5b6680;font-size:12px;line-height:1.65;margin:10px 0}.tiny{font-size:11px;color:var(--muted)}.browse-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.search{max-width:260px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:12px}.card-list{display:flex;flex-direction:column;gap:10px}.card-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:14px}.card-col{font-size:12px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}.card-col strong{font-size:10px;display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}.card-col img{max-width:90px;max-height:60px;border-radius:5px;display:block}.pill{display:inline-block;border-radius:99px;font-size:10px;font-weight:800;padding:4px 8px;margin-top:8px;background:#eff2f8;color:#65718b}.pill.learning{background:var(--again-bg);color:var(--again)}.pill.known{background:var(--good-bg);color:var(--good)}.empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:13px}.editbox{border:1px solid #c9d0ea;border-radius:11px;padding:16px;margin-top:10px;background:#fafbff}.toast{position:fixed;right:18px;bottom:18px;max-width:390px;background:#202d49;color:white;border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);font-size:13px;z-index:20;display:none}.toast.show{display:block}.footer-note{color:#8a94a8;font-size:11px;margin-top:23px;line-height:1.7}.full{width:100%}.hide{display:none!important}
 @media(max-width:820px){.app{display:block}.sidebar{min-height:unset;border-right:0;border-bottom:1px solid var(--line);padding:14px}.brand{padding-bottom:8px;font-size:18px}.side-content{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.side-label{margin:8px 8px 5px}.sidebar .smallform{margin:6px}.side-foot{display:none}.main{padding:24px 16px 70px}.topbar{margin-bottom:20px}.top-actions .btn{padding:8px 10px;font-size:11px}.two-col{grid-template-columns:1fr}.flashcard{height:280px}.card-row{grid-template-columns:1fr auto}.card-row .card-col:nth-child(2){grid-column:1;grid-row:2}}@media(max-width:480px){.stats{gap:6px}.stat{padding:12px}.stat .value{font-size:22px}.stat .label{font-size:10px}.panel{padding:15px}.topbar{flex-wrap:wrap}.side-content{display:block}.flashcard{height:260px}.grading .btn{min-width:unset;flex:1}}
 
@@ -54,6 +54,31 @@
 .quiz-score{font-size:48px;font-weight:820;color:var(--accent);letter-spacing:-2px;margin:15px 0 0}.quiz-missed{text-align:left;margin-top:18px}.quiz-missed details{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.quiz-missed summary{cursor:pointer;font-weight:700}.quiz-missed p{white-space:pre-wrap}
 @media(max-width:640px){.quiz-options{grid-template-columns:1fr}.browse-head{align-items:flex-start;flex-direction:column}.study-controls{gap:10px}.theme-control{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.progress-inner{transition:none}}
+
+/* Black theme, warm accents, and readable import review */
+:root[data-theme="dark"]{--bg:#000;--panel:#0a0a0a;--ink:#eeeae6;--muted:#aaa39d;--line:#302b28;--accent:#d39176;--accent-light:#261711;--good:#a0c9ae;--good-bg:#12251a;--again:#e2a48b;--again-bg:#2b1913;--shadow:none;--control:#050505;--soft:#141110;--star:#dfaa72;--star-bg:#291d13}
+:root[data-theme="dark"] :is(.btn.primary,.brandicon){background:#c17b5d;border-color:#c17b5d;color:#140a05}
+:root[data-theme="dark"] .flashcard{background:#080808;border-color:#302b28}
+:root[data-theme="dark"] .flashcard:hover{border-color:var(--accent)}
+:root[data-theme="dark"] .btn.good{border-color:#355343}
+:root[data-theme="dark"] .btn.again{border-color:#754631}
+:root[data-theme="dark"] .btn.danger{color:#e1a092}
+:root[data-theme="dark"] .gen-error{background:#281411;color:#f0aa95!important}
+:root[data-theme="dark"] .toast{background:#241711;border:1px solid #694333;color:var(--ink)}
+:root[data-theme="dark"] .side-link .badge-dot{background:#181311}
+:root[data-theme="dark"] :is(input,textarea)::placeholder{color:#938b85}
+.progress-inner{background:var(--accent)}
+:root:not([data-theme="dark"]) .side-link.active{color:var(--accent)}
+:root:not([data-theme="dark"]) .flashcard{background:#fff;border-color:var(--line)}
+:root:not([data-theme="dark"]) .flashcard .side{color:var(--muted)}
+:root:not([data-theme="dark"]) :is(.dropzone,.draft-card,.editbox){background:#fcfaf8;border-color:var(--line)}
+:root:not([data-theme="dark"]) .dropzone.drag{background:var(--accent-light)}
+:root:not([data-theme="dark"]) .smallform button{border-color:var(--line)}
+.manage-menu{position:relative;margin-top:10px}.manage-menu summary{list-style:none;cursor:pointer;display:inline-flex;gap:7px;align-items:center}.manage-menu summary::-webkit-details-marker{display:none}.manage-options{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;z-index:12;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px #0003}.manage-options button{width:100%;justify-content:flex-start;border:0;text-align:left;margin:2px 0}.manage-options .menu-label{font-size:10px;color:var(--muted);padding:8px 10px 3px;text-transform:uppercase;letter-spacing:1px}
+.generator-layout{grid-template-columns:minmax(280px,.9fr) minmax(330px,1.1fr)}
+.generator-layout .gen-result{position:static}.drafts-wrap{max-height:none;overflow:visible}.draft-card{padding:17px}.draft-card textarea{min-height:48px;overflow-y:hidden;resize:vertical;line-height:1.55}.draft-card [data-draft-back]{min-height:100px}.draft-card.needs-review{border-color:var(--again)}.draft-card .field label{color:var(--ink)}.draft-state{color:var(--again);font-size:11px;font-weight:700}.draft-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:14px 0;color:var(--muted);font-size:12px}.draft-pages .actionrow{gap:5px}.gen-savebar{position:sticky;bottom:8px;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.gen-savebar .btn{flex-shrink:0}.gen-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.5;margin:13px 0}.gen-check input{accent-color:var(--accent);margin-top:3px}.gen-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gen-actions .btn.primary{flex:1}.source-help{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}.generator-layout .gen-status{color:var(--accent)!important;overflow-wrap:anywhere}.gen-heading h2{font-size:19px}.draft-count{font-variant-numeric:tabular-nums}
+@media(max-width:1180px){.generator-layout{grid-template-columns:1fr}.manage-options{right:0}}
+@media(max-width:560px){.hero{flex-wrap:wrap}.manage-menu{margin:0}.manage-options{left:0;right:auto}.draft-card{padding:12px}.gen-savebar{bottom:5px}}
 </style>
 </head>
 <body>
@@ -65,7 +90,7 @@
   </aside>
   <main class="main">
     <div class="topbar"><div id="crumb" class="crumb">Your library</div><div class="top-actions"><select id="theme-select" class="theme-control" aria-label="Color theme"><option value="system">System theme</option><option value="light">Light mode</option><option value="dark">Dark mode</option></select><button id="export-btn" class="btn small" title="Download your decks as JSON">↧ Export</button><button id="import-btn" class="btn small" title="Restore a StudyDeck backup">↥ Restore</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div></div>
-    <div class="hero"><div><div class="eyebrow" id="eyebrow">Daily review</div><h1 id="page-title">Your flashcards</h1><p id="subtitle" class="subtitle">Study a little. Remember more.</p></div></div>
+    <div class="hero"><div><div class="eyebrow" id="eyebrow">Daily review</div><h1 id="page-title">Your flashcards</h1><p id="subtitle" class="subtitle">Study a little. Remember more.</p></div><div id="library-manage"></div></div>
     <div id="stats"></div>
     <div id="tabs" class="tabs"></div>
     <div id="content"></div>
@@ -85,11 +110,11 @@ const seed=()=>({version:1,classes:[{id:uid(),name:'Sample Class',decks:[{id:uid
 let data=seed(), classId='',deckId='',tab='study',session=null,editing=null,filter='',storage=null;
 let toastTimer;
 const PREF_KEY='studydeck_preferences_v1';
-let prefs={theme:'system',shuffle:false,reverse:false};
+let prefs={theme:'dark',shuffle:false,reverse:false};
 try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'null');if(p&&typeof p==='object'){if(['system','light','dark'].includes(p.theme))prefs.theme=p.theme;prefs.shuffle=p.shuffle===true;prefs.reverse=p.reverse===true}}catch(e){}
 const systemTheme=typeof window.matchMedia==='function'?window.matchMedia('(prefers-color-scheme: dark)'):null;
 function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch(e){}}
-function applyTheme(){const dark=prefs.theme==='dark'||(prefs.theme==='system'&&systemTheme?.matches);document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#10131e':'#f5f7fb');if($('theme-select'))$('theme-select').value=prefs.theme}
+function applyTheme(){const dark=prefs.theme==='dark'||(prefs.theme==='system'&&systemTheme?.matches);document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#000000':'#f7f5f2');if($('theme-select'))$('theme-select').value=prefs.theme}
 function shuffled(items){const copy=items.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
 let browseStatus='all',quiz=null,quizKind='choice',quizSize='20';
 function toggleStar(id){const c=allCards().find(x=>x.id===id);if(!c)return;c.starred=!c.starred;touch()}
@@ -114,12 +139,37 @@ function validData(d){return d&&Array.isArray(d.classes)&&d.classes.every(c=>typ
 let pendingSave=Promise.resolve();function save(){if(!storage){toast('Browser storage is unavailable. Use Export to preserve your cards.');return}const snapshot=JSON.parse(JSON.stringify(data));pendingSave=pendingSave.catch(()=>{}).then(()=>storage.write(snapshot)).catch(e=>toast('Save failed. Storage may be full; export a backup.'));}
 function touch(){save();render()}
 function setDeck(ci,di){classId=ci;deckId=di;session=null;quiz=null;editing=null;filter='';browseStatus='all';tab='study';render()}
+
+function renderManage(c,d){
+ const e=$('library-manage');if(!e)return;
+ e.innerHTML=c?'<details class="manage-menu"><summary class="btn small" aria-label="Manage class or deck">⋯ Manage</summary><div class="manage-options">'+(d?'<div class="menu-label">Current deck</div><button class="btn small" data-action="rename-deck">Rename deck</button><button class="btn small danger" data-action="delete-deck">Delete deck</button>':'')+'<div class="menu-label">Current class folder</div><button class="btn small" data-action="rename-class">Rename class folder</button><button class="btn small danger" data-action="delete-class">Delete class folder</button></div></details>':'';
+}
+function removeDeck(c,d){
+ if(!c||!d||!c.decks.some(x=>x.id===d.id))return false;
+ c.decks=c.decks.filter(x=>x.id!==d.id);generatorByDeck.delete(d.id);
+ deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';tab='study';touch();return true;
+}
+function removeClass(c){
+ if(!c||!data.classes.some(x=>x.id===c.id))return false;
+ c.decks.forEach(d=>generatorByDeck.delete(d.id));data.classes=data.classes.filter(x=>x.id!==c.id);
+ classId='';deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';tab='study';touch();return true;
+}
+function manageLibrary(action){
+ const c=getClass(),d=getDeck();if(!c)return;
+ if(action==='rename-deck'||action==='rename-class'){
+  const target=action==='rename-deck'?d:c;if(!target)return;
+  const name=prompt('Enter a new '+(target===d?'deck':'class folder')+' name:',target.name);if(name===null||!name.trim())return;
+  target.name=name.trim().slice(0,80);touch();toast('Name updated.');return;
+ }
+ if(action==='delete-deck'&&d&&confirm('Permanently delete deck "'+d.name+'" and its '+d.cards.length+' cards and review progress? Export a backup first if needed.')){removeDeck(c,d);toast('Deck deleted.')}
+ if(action==='delete-class'&&confirm('Permanently delete class folder "'+c.name+'" and all '+c.decks.length+' decks ('+totalCards(c)+' cards) and their review progress? Export a backup first if needed.')){removeClass(c);toast('Class folder deleted.')}
+}
 function renderSidebar(){let h='<div class="side-label">Class folders</div>';
  for(const c of data.classes){h+=`<button class="side-link ${getClass()?.id===c.id?'active':''}" data-action="select-class" data-id="${esc(c.id)}"><span class="badge-dot">▦</span><span>${esc(c.name)}</span><span class="count">${totalCards(c)}</span></button>`;if(c.id===classId){h+='<div class="nested">';for(const d of c.decks)h+=`<button class="side-link ${getDeck()?.id===d.id?'active':''}" data-action="select-deck" data-id="${esc(d.id)}"><span>▤</span><span>${esc(d.name)}</span><span class="count">${d.cards.length}</span></button>`;h+=`<form class="smallform" id="new-deck-form"><input name="name" placeholder="New deck name" maxlength="80" aria-label="New deck name" required><button title="Create deck" aria-label="Create deck">+</button></form></div>`}}
  h+=`<form class="smallform" id="new-class-form"><input name="name" placeholder="New class folder" maxlength="80" aria-label="New class folder" required><button title="Create class" aria-label="Create class">+</button></form>`;
  $('sidebar-content').innerHTML=h;
 }
-function render(){chooseFallback();const c=getClass(),d=getDeck(),cards=allCards();renderSidebar();
+function render(){chooseFallback();const c=getClass(),d=getDeck(),cards=allCards();useGeneratorDeck(d?.id);renderSidebar();renderManage(c,d);
  $('crumb').textContent=c?(c.name+' / '+(d?.name||'No deck')):'Your library';$('eyebrow').textContent=tab==='study'?'Daily review':tab==='quiz'?'Practice test':tab==='add'?'Create and import':tab==='generate'?'Automatic card creation':'Your collection';$('page-title').textContent=d?d.name:'Your flashcards';$('subtitle').textContent=d?'Keep what you know. Repeat what you don’t.':'Create a class folder and a deck to begin.';
  $('stats').innerHTML=`<div class="stats"><div class="stat"><div class="value">${cards.length}</div><div class="label">Total cards</div></div><div class="stat"><div class="value">${dueCount(cards)}</div><div class="label">Ready to review</div></div><div class="stat"><div class="value">${cards.filter(x=>x.status==='known').length}</div><div class="label">Known cards</div></div></div>`;
  $('tabs').innerHTML=['study','quiz','add','generate','browse'].map(t=>`<button class="tab ${tab===t?'active':''}" data-action="tab" data-id="${t}">${t==='study'?'Flashcards':t==='quiz'?'Test':t==='add'?'Add cards':t==='generate'?'Generate cards':'All cards'}</button>`).join('');
@@ -152,7 +202,15 @@ async function compress(file){return new Promise((resolve,reject)=>{const img=ne
 async function handleFiles(files){if(!getDeck()){toast('Create a deck first.');return}let count=0;for(const file of files){try{if(file.type.startsWith('image/')){const image=await compress(file);getDeck().cards.push(card('What does this image show?','Add your answer here.',image));count++}else if(/\.(txt|md|csv)$/i.test(file.name)||file.type.startsWith('text/')){const t=await file.text(),pairs=parseNotes(t);pairs.forEach(([f,b])=>getDeck().cards.push(card(f,b)));count+=pairs.length}else toast('Unsupported file: '+file.name)}catch(e){toast('Could not import '+file.name)}}if(count){session=null;tab='browse';touch();toast(`Added ${count} card${count===1?'':'s'}. Edit image-card answers in All cards.`)}else toast('No cards imported. Check your file format.')}
 function whenDue(c){if(!c.due||c.due<=now())return 'Due now';const days=Math.ceil((c.due-now())/DAY);return days===1?'Due tomorrow':`Due in ${days} days`}
 /* ---------- Automatic draft flashcard generation (local-first) ---------- */
-const gen={text:'',drafts:[],status:'',error:'',busy:false,max:150,source:'Pasted notes',warnings:[]};
+
+const VOCAB_LIMIT=150, DRAFT_PAGE_SIZE=12, SOURCE_LIMIT=400000;
+const generatorByDeck=new Map();
+const emptyGenerator=()=>({text:'',drafts:[],status:'',error:'',busy:false,source:'Pasted notes',warnings:[],page:0,lookup:false,dirty:false,cancel:false,csvHint:false});
+let gen=emptyGenerator(),genDeckId='';
+function useGeneratorDeck(id){if(!id){gen=emptyGenerator();genDeckId='';return}if(id===genDeckId)return;if(!generatorByDeck.has(id))generatorByDeck.set(id,emptyGenerator());gen=generatorByDeck.get(id);genDeckId=id}
+function resetGenerator(){if(!genDeckId)return;gen=emptyGenerator();generatorByDeck.set(genDeckId,gen);renderGenerator()}
+function changeSource(){gen.dirty=gen.drafts.length>0;gen.error='';if(gen.dirty)gen.status='Source changed. Generate again to update the drafts.';refreshDraftSummary()}
+
 const PDFJS_CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const TESSERACT_CDN='https://cdn.jsdelivr.net/npm/tesseract.js@6/dist/tesseract.min.js';
 const MAMMOTH_CDN='https://cdn.jsdelivr.net/npm/mammoth@1.13.0/mammoth.browser.min.js';
@@ -171,119 +229,81 @@ function loadLibrary(url,globalName){
  return libraryLoads[url];
 }
 function setGenStatus(s){gen.status=s;const e=$('generator-status');if(e)e.textContent=s;}
+function selectedDrafts(){return gen.drafts.filter(d=>d.selected&&d.front.trim()&&d.back.trim()).length}
+function refreshDraftSummary(){
+ const n=selectedDrafts(),total=gen.drafts.length,ready=gen.drafts.filter(d=>d.front.trim()&&d.back.trim()).length;
+ const count=$('draft-count');if(count)count.textContent=total+' drafts · '+n+' ready to save'+(total-ready?' · '+(total-ready)+' need editing':'');
+ const save=$('save-drafts');if(save){save.textContent='Save '+n+' card'+(n===1?'':'s')+' to deck';save.disabled=!n||gen.busy||gen.dirty}
+ const toggle=$('draft-toggle');if(toggle){toggle.textContent=ready&&n===ready?'Deselect all':'Select all ready';toggle.disabled=gen.busy}
+ const status=$('generator-status');if(status)status.textContent=gen.status;
+}
+function growDraft(el){if(!el)return;el.style.height='auto';el.style.height=Math.max(el.scrollHeight+3,el.dataset.draftBack?100:48)+'px'}
 function renderGenerator(){
- const drafts=gen.drafts, selected=drafts.filter(x=>x.selected).length;
- const rows=drafts.map((d,i)=>`<div class="draft-card" data-draft="${esc(d.id)}">
-  <div class="draft-head"><label class="draft-select"><input type="checkbox" data-draft-select="${esc(d.id)}" ${d.selected?'checked':''}> Card ${i+1}</label><button class="btn small" data-action="remove-draft" data-id="${esc(d.id)}" type="button" aria-label="Remove draft ${i+1}">Remove</button></div>
-  <div class="field"><label>Question / front</label><textarea rows="2" data-draft-front="${esc(d.id)}">${esc(d.front)}</textarea></div>
-  <div class="field"><label>Answer / back</label><textarea rows="2" data-draft-back="${esc(d.id)}">${esc(d.back)}</textarea></div>
-  <span class="tiny">From ${esc(d.source)}</span></div>`).join('');
- $('content').innerHTML=`<div class="generator-layout"><section class="panel"><div class="gen-heading"><div><h2>Generate flashcards automatically</h2><p>Upload notes, screenshots, PDFs, or a vocabulary list of up to 150 unique terms. StudyDeck creates editable flashcards, including definitions for English word lists.</p></div><span class="gen-chip">Local generation</span></div>
- <div id="generator-dropzone" class="dropzone generator-drop" tabindex="0" role="button" aria-label="Drop files or choose to generate cards"> <div class="upload-icon">⇧</div><strong>Drop files here or choose files</strong><p>PDF · DOCX · TXT · MD · CSV · TSV · PNG · JPG · WEBP</p><input id="generator-files" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.tsv,image/*,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><button type="button" class="btn small" data-action="choose-generation-files">Choose files</button></div>
- <div class="field"><label for="generator-text">Paste notes or up to 150 vocabulary words / check extracted text</label><textarea id="generator-text" style="min-height:240px" placeholder="Mitosis is cell division that produces two identical daughter cells.\n\nThe mitochondria produce ATP.\n\nPhotosynthesis occurs in chloroplasts.">${esc(gen.text)}</textarea><span class="help">Vocabulary: one English word per line, term: definition, term | definition, or CSV/TSV word + definition columns. You can edit imported text before generating. Only saved cards enter your deck.</span></div>
- <div class="actionrow"><div class="field" style="margin:0;max-width:155px"><label for="generator-max">Maximum cards</label><select id="generator-max"><option value="10" ${gen.max===10?'selected':''}>10 cards</option><option value="30" ${gen.max===30?'selected':''}>30 cards</option><option value="60" ${gen.max===60?'selected':''}>60 cards</option><option value="100" ${gen.max===100?'selected':''}>100 cards</option><option value="150" ${gen.max===150?'selected':''}>150 cards</option></select></div><button class="btn primary" type="button" data-action="generate-from-text" ${gen.busy?'disabled':''}>${gen.busy?'Working...':'Generate notes drafts'}</button><button class="btn" type="button" data-action="generate-vocabulary" ${gen.busy?'disabled':''}>Generate vocabulary cards (up to 150)</button></div>
- <p id="generator-status" class="gen-status" role="status" aria-live="polite">${esc(gen.status)}</p>
- ${gen.error?`<p class="gen-error">${esc(gen.error)}</p>`:''}
- <div class="preview-note"><b>How it works:</b> The app uses on-device text extraction and rule-based question generation, not a paid AI service. Selectable PDFs are read directly; image files and scanned PDF pages use OCR. The first time these readers are needed, an internet connection is required to load them. Vocabulary words without definitions use the free online English dictionary (requires internet; words are sent to dictionaryapi.dev). Unavailable definitions remain blank and unselected for you to edit. Nothing is sent to an AI service. Always check OCR and generated answers for mistakes.</div>
- </section><section class="panel gen-result"><div class="browse-head"><div><h2>Review generated cards</h2><p style="margin:0">${drafts.length?`${drafts.length} drafts · ${selected} selected`:'Drafts will appear here for review.'}</p></div>${drafts.length?'<button type="button" class="btn small" data-action="toggle-all-drafts">'+(selected===drafts.length?'Deselect all':'Select all')+'</button>':''}</div>
- <div class="drafts-wrap">${rows||'<div class="gen-placeholder"><div style="font-size:36px">▤</div><h3>Ready when you are</h3><p>Your questions and answers will appear here before being added to the deck.</p></div>'}</div>
- ${drafts.length?`<div class="gen-savebar"><span class="tiny">Review and correct details before saving.</span><button type="button" class="btn primary" data-action="save-generated" ${selected===0||gen.busy?'disabled':''}>Save ${selected} card${selected===1?'':'s'} to deck</button></div>`:''}
- </section></div>`;
-}
-function normalSentence(s){return String(s||'').replace(/\s+/g,' ').replace(/^[\s•*\-–—\d.)]+/,'').replace(/^#+\s*/,'').trim().replace(/[;,.\s]+$/,'').trim()}
-function capFirst(s){return s?s[0].toUpperCase()+s.slice(1):s}
-function lowerFirst(s){return s?s[0].toLowerCase()+s.slice(1):s}
-function cleanSubject(s){return String(s||'').trim().replace(/^(?:the|a|an)\s+/i,'').replace(/\s+/g,' ').trim()}
-function goodFact(s){return s.length>=24&&s.length<=360&&/[a-z]{3}/i.test(s)&&!/^https?:|^www\.|^references\b|^copyright\b|^figure\s*\d+|^chapter\s*\d+$/i.test(s)&&!/^([A-Z\s]+)\s*$/.test(s)}
-function factToPair(sentence){
- const s=normalSentence(sentence).replace(/\s*\((?:Fig\.?|Figure)\s*\d+\)/ig,'');let m;
- if(!goodFact(s))return null;
- if((m=s.match(/^(.{2,76}?)\s+(?:stands for|is short for|is abbreviated as)\s+(.{3,160})$/i)))return [`What does ${cleanSubject(m[1])} stand for?`,capFirst(m[2])];
- if((m=s.match(/^(?:The\s+)?(?:function|role|purpose)\s+of\s+(.{2,75}?)\s+is\s+(?:to\s+)?(.{5,220})$/i)))return [`What is the function of ${cleanSubject(m[1])}?`,capFirst(m[2])];
- if((m=s.match(/^(?:Examples\s+of|Common\s+types\s+of)\s+(.{3,65}?)\s+(?:include|are)\s+(.{5,210})$/i)))return [`What are examples of ${cleanSubject(m[1])}?`,capFirst(m[2])];
- if((m=s.match(/^(.{3,65}?)\s+(?:takes? place|occurs?)\s+in\s+(.{4,200})$/i)))return [`Where does ${cleanSubject(m[1])} occur?`,capFirst(m[2])];
- if((m=s.match(/^(.{3,65}?)\s+(?:is|are)\s+located\s+(?:in|at|on)\s+(.{4,200})$/i)))return [`Where is ${cleanSubject(m[1])} located?`,capFirst(m[2])];
- if((m=s.match(/^(.{2,65}?)\s+(?:consists? of|is composed of|includes?|contains?)\s+(.{5,200})$/i)))return [`What does ${cleanSubject(m[1])} contain or include?`,capFirst(m[2])];
- if((m=s.match(/^(.{2,65}?)\s+(produces?|creates?|regulates?|controls?|stores?|transports?|carries|absorbs?|converts?|prevents?|releases?)\s+(.{3,200})$/i))){
-  const verb={produces:'produce',creates:'create',regulates:'regulate',controls:'control',stores:'store',transports:'transport',carries:'carry',absorbs:'absorb',converts:'convert',prevents:'prevent',releases:'release'}[m[2].toLowerCase()]||m[2].toLowerCase();
-  const subject=m[1].trim(),plural=/\b(?:cells|genes|neurons|mitochondria|bacteria|enzymes|ribosomes|proteins|organs|organisms|molecules|species|plants|animals)\b$/i.test(subject);
-  return [`What ${plural?'do':'does'} ${subject} ${verb}?`,capFirst(m[3])]
- }
- if((m=s.match(/^(.{2,75}?)\s+(?:is|are|refers to|means|describes|can be defined as)\s+(.{7,240})$/i))){
-  if(/^(?:there|it|this|that|they|these|we|he|she|which|some)\b/i.test(m[1]))return null;
-  if(m[1].split(' ').length<=9){return [`What is ${cleanSubject(m[1])}?`,capFirst(m[2])]}
- }
- if((m=s.match(/^(.*?\b)(\d+(?:\.\d+)?%?)(\b.*)$/))&&m[1].length>=8){return [`Fill in the blank: ${m[1]}____${m[3]}?`,m[2]]}
- // Safe cloze fallback: reuse the source statement verbatim, hiding a single word or short phrase.
- const cloze=s.match(/^(?:(?:The|A|An)\s+)?([A-Za-z][A-Za-z\-]{3,}(?:\s+[A-Z][a-z]{2,})?)\s+(.{14,250})$/);
- if(cloze&&!/^(this|that|there|these|those|which|their|they|where|when|were|while|some|many|most|because|during)$/i.test(cloze[1])){
-  const first=s.slice(0,s.indexOf(cloze[1])),tail=s.slice(s.indexOf(cloze[1])+cloze[1].length);
-  return [`Fill in the blank: ${first}_____ ${tail}`.replace(/\s+/g,' ').trim()+'.',cloze[1]];
- }
- return null;
-}
-function splitFacts(text){
- const raw=String(text||'').replace(/\r/g,'').replace(/\u00ad/g,'').replace(/\u2022/g,'•').replace(/[“”]/g,'"').replace(/[’]/g,"'");
- const blocks=raw.split(/\n+/);const fragments=[];
- for(const block of blocks){let s=block.trim().replace(/^\s*(?:[-*•]|\d+[.)])\s+/,'').replace(/^#{1,6}\s*/,'').trim();if(!s||s.length<15||/^page\s*\d+$/i.test(s))continue;
-  const pieces=s.split(/(?<=[.!?])\s+(?=["A-Z0-9])/g);
-  for(const p of pieces){const part=p.trim();if(part.length>=20&&part.length<=450)fragments.push(part)}
- }
- return fragments;
-}
-function draftKey(front,back){return `${front}`.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')+'|'+`${back}`.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')}
-function generateDrafts(text,source,max=30){
- const s=String(text||'').slice(0,150000),pairs=parseNotes(s).map(([f,b])=>[f,b]);
- const seen=new Set(),created=[];
- const add=(f,b)=>{f=normalSentence(f);b=normalSentence(b);if(!f||!b||f.length>420||b.length>700||f.toLowerCase()===b.toLowerCase())return;const key=draftKey(f,b);if(seen.has(key))return;seen.add(key);created.push({id:uid(),front:f,back:b,source,selected:true})};
- for(const [f,b] of pairs){if(created.length>=max)break;add(f,b)}
- for(const fact of splitFacts(s)){
-  if(created.length>=max)break;
-  if(/^(?:Q|A|Question|Answer):/i.test(fact))continue;
-  // Skip lines already represented as concise term/definition pairs.
-  if(/^[^:]{2,70}:\s+/.test(fact)||fact.includes('::')||fact.includes(' | '))continue;
-  const pair=factToPair(fact);if(pair)add(...pair);
- }
- return created;
+ const drafts=gen.drafts,total=drafts.length,selected=selectedDrafts(),pages=Math.max(1,Math.ceil(total/DRAFT_PAGE_SIZE));gen.page=Math.max(0,Math.min(gen.page,pages-1));
+ const start=gen.page*DRAFT_PAGE_SIZE;
+ const rows=drafts.slice(start,start+DRAFT_PAGE_SIZE).map((d,i)=>{
+  const incomplete=!d.front.trim()||!d.back.trim();
+  return '<div class="draft-card'+(incomplete?' needs-review':'')+'" data-draft="'+esc(d.id)+'"><div class="draft-head"><label class="draft-select"><input type="checkbox" data-draft-select="'+esc(d.id)+'" '+(d.selected?'checked ':'')+(gen.busy?'disabled':'')+'> Card '+(start+i+1)+'</label><button class="btn small" data-action="remove-draft" data-id="'+esc(d.id)+'" type="button" '+(gen.busy?'disabled':'')+'>Remove</button></div><div class="field"><label for="front-'+esc(d.id)+'">Term / question</label><textarea id="front-'+esc(d.id)+'" rows="2" data-draft-front="'+esc(d.id)+'" '+(gen.busy?'disabled':'')+'>'+esc(d.front)+'</textarea></div><div class="field"><label for="back-'+esc(d.id)+'">Definition / answer</label><textarea id="back-'+esc(d.id)+'" rows="4" data-draft-back="'+esc(d.id)+'" '+(gen.busy?'disabled':'')+'>'+esc(d.back)+'</textarea></div><span class="'+(incomplete?'draft-state':'tiny')+'">'+(incomplete?'Needs review — complete both sides before saving. ': '')+esc(d.source)+'</span></div>';
+ }).join('');
+ const pager=total?'<div class="draft-pages"><span>Showing '+(start+1)+'–'+Math.min(start+DRAFT_PAGE_SIZE,total)+' of '+total+'</span><div class="actionrow"><button class="btn small" data-action="draft-prev" '+(gen.page===0||gen.busy?'disabled':'')+'>← Previous</button><span>Page '+(gen.page+1)+' / '+pages+'</span><button class="btn small" data-action="draft-next" '+(gen.page+1>=pages||gen.busy?'disabled':'')+'>Next →</button></div></div>':'';
+ $('content').innerHTML='<div class="generator-layout"><section class="panel"><div class="gen-heading"><div><h2>Create flashcards from anything</h2><p>Paste or upload your notes or vocabulary. One generator detects definitions, terms, and structured pairs. It keeps your supplied wording rather than inventing or shortening answers.</p></div><span class="gen-chip">Up to 150 cards</span></div><div id="generator-dropzone" class="dropzone generator-drop" tabindex="0" role="button" aria-label="Drop files or choose files"><div class="upload-icon">⇧</div><strong>Drop files here or choose files</strong><p>PDF · DOCX · TXT · MD · CSV · TSV · PNG · JPG · WEBP</p><input id="generator-files" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.tsv,image/*,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" '+(gen.busy?'disabled':'')+'><button type="button" class="btn small" data-action="choose-generation-files" '+(gen.busy?'disabled':'')+'>Choose files</button></div><div class="field"><label for="generator-text">Your notes or vocabulary</label><textarea id="generator-text" style="min-height:260px" placeholder="The Bill of Rights is the first ten amendments to the U.S. Constitution.&#10;&#10;Photosynthesis: The process of converting light into chemical energy.&#10;&#10;Mitosis" '+(gen.busy?'disabled':'')+'>'+esc(gen.text)+'</textarea><span class="help">Best format: one term and its complete definition per line or paragraph. Also accepts term: definition, term | definition, and CSV/TSV pairs. A new upload replaces the current source after confirmation.</span></div><label class="gen-check"><input type="checkbox" id="generator-lookup" '+(gen.lookup?'checked ':'')+(gen.busy?'disabled':'')+'> <span><b>Look up missing English definitions online</b><br>Optional. Only standalone terms without supplied answers are sent to the free online dictionary; the rest stays local.</span></label><div class="gen-actions"><button class="btn primary" type="button" data-action="generate-from-text" '+(gen.busy?'disabled':'')+'>'+(gen.busy?'Working…':'Generate flashcards')+'</button><button class="btn" type="button" data-action="clear-generator" '+(gen.busy?'disabled':'')+'>Clear</button>'+(gen.busy?'<button class="btn" data-action="cancel-generator">Cancel</button>':'')+'</div><p id="generator-status" class="gen-status" role="status" aria-live="polite">'+esc(gen.status)+'</p>'+(gen.error?'<p class="gen-error" role="alert">'+esc(gen.error)+'</p>':'')+'<div class="preview-note"><b>Preserve your source:</b> Full definition sentences are kept together, including long answers, commas, dates, and case names. Unrecognized passages become review drafts with the original text intact. OCR may still make mistakes; check extracted text before generating. Files: up to 12 per batch, 18 MB each, first 16 pages per PDF. Document readers and optional dictionary lookups need internet.</div></section><section class="panel gen-result"><div class="browse-head"><div><h2>Review flashcards</h2><p id="draft-count" class="draft-count" style="margin:0">'+(total?total+' drafts · '+selected+' ready to save':'Drafts will appear here.')+'</p></div>'+(total?'<button id="draft-toggle" type="button" class="btn small" data-action="toggle-all-drafts">Select all ready</button>':'')+'</div>'+(total?pager:'')+'<div class="drafts-wrap">'+(rows||'<div class="gen-placeholder"><div style="font-size:36px">▤</div><h3>Ready when you are</h3><p>Full questions and definitions will appear here for review before saving.</p></div>')+'</div>'+(total?pager+'<div class="gen-savebar"><span class="tiny">Save all selected cards across every page.</span><button id="save-drafts" class="btn primary" data-action="save-generated">Save '+selected+' cards to deck</button></div>':'')+'</section></div>';
+ refreshDraftSummary();
+ document.querySelectorAll('[data-draft-front],[data-draft-back]').forEach(growDraft);
 }
 
-/* ---------- Bulk vocabulary imports: up to 150 unique terms ---------- */
-const VOCAB_LIMIT=150;
 const DICTIONARY_API='https://api.dictionaryapi.dev/api/v2/entries/en/';
-function parseVocabularyEntries(input){
- const lines=String(input||'').replace(/\r/g,'').split('\n'),entries=[],seen=new Set();
- let duplicates=0;
- function add(term,definition){
-  term=String(term||'').trim().replace(/^[-*•]\s+/,'').replace(/^\d+[.)]\s+/,'').replace(/^["']|["']$/g,'').trim();
-  definition=String(definition||'').trim().replace(/^["']|["']$/g,'').trim();
-  if(!term||term.length>100||/^(?:#|\/\/)/.test(term))return;
-  if(!definition&&(term.length>80||term.split(/\s+/).length>8||/[.!?]$/.test(term)))return;
-  const key=term.toLocaleLowerCase();
-  if(seen.has(key)){duplicates++;return}
-  seen.add(key);
-  entries.push({term,definition});
+const cleanLine=s=>String(s??'').trim().replace(/^\s*(?:[-*•]|\d+[.)])\s+/,'').trim();
+const stripMarkdown=s=>s.trim().replace(/^\*\*(.+)\*\*$/,'$1').replace(/^__(.+)__$/,'$1').trim();
+function draftKey(front,back){return String(front).normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim()+'|'+String(back).normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim()}
+function isHeader(s){return /^(?:term|word|vocabulary|vocab|front|question)\s*(?:,|\t|\||:)\s*(?:definition|meaning|answer|back)$/i.test(s.replace(/"/g,'').trim())}
+function definitionPair(line,csvMode=false){
+ const s=cleanLine(line);if(!s)return null;
+ if(csvMode||/^"[^"]+"\s*,/.test(s)){
+  const cells=parseCSVLine(s);if(cells.length>=2&&cells[0].trim()&&cells.slice(1).join(',').trim())return [stripMarkdown(cells[0]),cells.slice(1).join(', ').trim()];
  }
- for(const raw of lines){
-  const line=raw.trim().replace(/^[-*•]\s+/,'').replace(/^\d+[.)]\s+/,'');
-  if(!line||/^#{1,6}\s|^---+$/.test(line))continue;
-  const csv=line.includes(',')?parseCSVLine(line):null;
-  if(csv&&csv.length>=2&&/^(?:term|word|vocabulary|vocab|front|question)$/i.test(csv[0].replace(/["']/g,'').trim())&&/^(?:definition|meaning|answer|back)$/i.test(csv[1].replace(/["']/g,'').trim()))continue;
-  if(/^(?:term|word|vocabulary|vocab)\s*(?:\t|\|)\s*(?:definition|meaning|answer)$/i.test(line))continue;
-  let pair=null,m;
-  if(line.includes('::'))pair=line.split(/\s*::\s*/);
-  else if(line.includes('\t'))pair=line.split(/\t+/);
-  else if(line.includes('|'))pair=line.split(/\s*\|\s*/);
-  else if((m=line.match(/^(.{1,100}?)\s+[–—-]\s+(.+)$/)))pair=[m[1],m[2]];
-  else if((m=line.match(/^(.{1,100}?):\s+(.+)$/)))pair=[m[1],m[2]];
-  else if(csv&&csv.length===2)pair=csv;
-  else if(csv&&csv.length>2&&csv.every(x=>x.trim().length>0&&x.trim().length<=45&&x.trim().split(/\s+/).length<=4)){
-   csv.forEach(x=>add(x,''));continue;
+ // Match the first definitional verb before considering punctuation within its answer.
+ const verb=/^(.{1,200}?)\s+(?:is|are|was|were|means|refers to|stands for|can be defined as)\s+([\s\S]+)$/i.exec(s);
+ const sep=/^(.{1,200}?)(?:\s*::\s*|\s*\|\s*|\t+|:\s*|\s+[–—-]\s+)([\s\S]+)$/.exec(s);
+ let m=verb;
+ if(sep&&(!verb||sep[1].length<verb[1].length))m=sep;
+ if(!m)return null;
+ const term=stripMarkdown(m[1]),answer=m[2].trim();
+ if(!term||!answer||/^(?:this|that|there|it|they|these|those|we|he|she|which)\b/i.test(term)||term.split(/\s+/).length>30)return null;
+ return [term,answer];
+}
+function looksLikeTerm(s){return s.length<=120&&s.split(/\s+/).length<=12&&/[\p{L}\p{N}]/u.test(s)&&!/[!?;:]$/.test(s)&&!/[.!?]\s+[A-Z]/.test(s)&&!/[.!?]$/.test(s)&&!/(?:^|[\s])(?:and|or|which|because|that|to|of|with|from|in|by)$/i.test(s)&&!/\b(?:the|a|an)\s+\w+\s+(?:and|or)\s+\w+/i.test(s)}
+function parseUnifiedSource(input,csvHint=false){
+ const text=String(input||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'),blocks=text.split(/\n\s*\n/);
+ const entries=[],seen=new Set();let duplicates=0,csvMode=csvHint;
+ function add(front,back,kind){
+  front=String(front||'').trim();back=String(back||'').trim();if(!front&&!back)return;
+  const k=draftKey(front,back);if(seen.has(k)){duplicates++;return}seen.add(k);entries.push({front,back,kind});
+ }
+ for(const block of blocks){
+  const lines=block.split('\n').map(x=>x.trim()).filter(Boolean);let pending=null;
+  const flush=()=>{if(pending){add(pending.front,pending.back,pending.kind);pending=null}};
+  for(let i=0;i<lines.length;i++){
+   const raw=lines[i],line=cleanLine(raw);
+   if(!line)continue;
+   if(isHeader(line)){flush();csvMode=line.includes(',');continue}
+   if(/^#{1,6}\s+/.test(raw)||/^[-=]{3,}$/.test(line)){flush();continue}
+   let m=line.match(/^(?:Q|Question)\s*:\s*(.+)$/i);
+   if(m){flush();pending={front:m[1].trim(),back:'',kind:'source'};continue}
+   m=line.match(/^(?:A|Answer)\s*:\s*(.+)$/i);
+   if(m&&pending&&pending.front&&!pending.back){pending.back=m[1].trim();continue}
+   const pair=definitionPair(line,csvMode);
+   if(pair){flush();pending={front:pair[0],back:pair[1],kind:'source'};continue}
+   // A wrapped answer is appended intact. For one-term-per-line lists, keep each term.
+   if(pending&&pending.kind!=='term'&&(pending.back||!looksLikeTerm(line))){pending.back+=(pending.back?'\n':'')+raw;continue}
+   flush();
+   if(looksLikeTerm(line))pending={front:stripMarkdown(line),back:'',kind:'term'};
+   else pending={front:'',back:raw,kind:'review'};
   }
-  if(pair&&pair.length>=2)add(pair[0],pair.slice(1).join(' | '));
-  else add(line,'');
+  flush();
  }
  return {entries,duplicates};
 }
+
 async function lookupEnglishDefinition(term){
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
  try{
@@ -299,41 +319,34 @@ async function lookupEnglishDefinition(term){
  finally{clearTimeout(timeout)}
  return '';
 }
-async function generateVocabularyCards(source='Vocabulary list'){
- if(gen.busy)return;
- const parsed=parseVocabularyEntries(gen.text);
- if(!parsed.entries.length){gen.error='No vocabulary words found. Put one word per line or use word: definition, word | definition, or CSV columns.';gen.status='';renderGenerator();return}
- if(parsed.entries.length>VOCAB_LIMIT){gen.error='Found '+parsed.entries.length+' unique terms. Upload no more than '+VOCAB_LIMIT+' terms at once; split your list into batches.';gen.status='';renderGenerator();return}
- gen.busy=true;gen.error='';gen.warnings=[];gen.source=source;
- const drafts=parsed.entries.map(({term,definition})=>({id:uid(),front:term,back:definition,selected:Boolean(definition),source:definition?'Vocabulary list':'Definition not found — please fill in'}));
- gen.drafts=drafts;
- const missing=drafts.filter(d=>!d.back);
- if(missing.length){
-  gen.status='Looking up English definitions: 0 of '+missing.length+'...';renderGenerator();
-  let cursor=0,complete=0;
-  const workers=Array.from({length:Math.min(5,missing.length)},async()=>{
-   while(cursor<missing.length){
-    const d=missing[cursor++];
-    const meaning=await lookupEnglishDefinition(d.front);
-    if(meaning){d.back=meaning;d.selected=true;d.source='Online English dictionary'}
-    complete++;
-    setGenStatus('Looking up English definitions: '+complete+' of '+missing.length+'...');
-   }
-  });
-  await Promise.all(workers);
- }
- const unresolved=drafts.filter(d=>!d.back).length;
- gen.status='Prepared '+drafts.length+' vocabulary cards.'+(unresolved?' '+unresolved+' definition'+(unresolved===1?' was':'s were')+' not found: fill in the blank answer fields and select those cards.':'')+(parsed.duplicates?' '+parsed.duplicates+' duplicate term'+(parsed.duplicates===1?' was':'s were')+' skipped.':'');
- gen.busy=false;renderGenerator();
-}
 
-function addGeneratedFromText(source='Pasted notes'){
- const raw=gen.text.trim();if(!raw){gen.error='Paste notes or upload a file first.';renderGenerator();return}
- const created=generateDrafts(raw,source,gen.max);gen.drafts=created;gen.source=source;
- gen.error=created.length?'':'No clear facts found. Try text with definitions or complete factual sentences. You can edit the extracted text above and retry.';
- gen.status=created.length?`Generated ${created.length} drafts locally. Check each answer, select the cards you want, then save.`:'';
+async function addGeneratedFromText(){
+ if(gen.busy)return;
+ const raw=gen.text.trim();
+ if(!raw){gen.error='Paste notes or upload a file first.';renderGenerator();return}
+ if(raw.length>SOURCE_LIMIT){gen.error='This source is too large. Split the text into smaller batches; nothing was truncated.';renderGenerator();return}
+ const parsed=parseUnifiedSource(raw,gen.csvHint);
+ if(!parsed.entries.length){gen.error='No card content found. Try one definition or term per line.';renderGenerator();return}
+ if(parsed.entries.length>VOCAB_LIMIT){gen.error='Found '+parsed.entries.length+' entries. The limit is 150 cards per batch. Split the source into smaller batches; nothing was dropped.';renderGenerator();return}
+ gen.error='';gen.dirty=false;gen.cancel=false;gen.page=0;
+ gen.drafts=parsed.entries.map(e=>({id:uid(),front:e.front,back:e.back,kind:e.kind,selected:!!(e.front&&e.back),source:e.kind==='source'?'From your source':e.kind==='term'?'Missing definition':'Original passage — add a question'}));
+ const missing=gen.drafts.filter(d=>d.kind==='term'&&!d.back);
+ if(gen.lookup&&missing.length){
+  gen.busy=true;gen.status='Looking up '+missing.length+' missing definitions…';renderGenerator();
+  let cursor=0,complete=0;
+  try{await Promise.all(Array.from({length:Math.min(5,missing.length)},async()=>{
+   while(!gen.cancel&&cursor<missing.length){
+    const d=missing[cursor++],meaning=await lookupEnglishDefinition(d.front);
+    if(!gen.cancel&&meaning){d.back=meaning;d.selected=true;d.source='Online English dictionary — verify meaning'}
+    complete++;setGenStatus('Looking up definitions: '+complete+' / '+missing.length+'…');
+   }
+  }))}finally{gen.busy=false}
+ }
+ const ready=selectedDrafts(),unresolved=gen.drafts.length-ready;
+ gen.status=(gen.cancel?'Lookup cancelled. ':'')+'Prepared '+gen.drafts.length+' drafts · '+ready+' complete'+(unresolved?' · '+unresolved+' need your review':'')+'. '+(parsed.duplicates?parsed.duplicates+' exact duplicate(s) skipped. ':'')+(unresolved&&!gen.lookup?'For bare vocabulary terms, enable online lookup and generate again, or enter answers yourself. ':'')+'Review, then save.';
  renderGenerator();
 }
+
 async function getOCRWorker(){
  if(ocrWorker)return ocrWorker;
  setGenStatus('Downloading on-device OCR reader (first use only)...');
@@ -366,39 +379,41 @@ async function readPDFText(file){
 }
 async function readDocxText(file){setGenStatus('Reading Word document...');const mammoth=await loadLibrary(MAMMOTH_CDN,'mammoth');const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return result.value||''}
 async function processGeneratorFiles(files){
- if(gen.busy)return;
- if(!files?.length)return;
+ if(gen.busy||!files?.length)return;
  if(files.length>12){gen.error='Choose up to 12 files at once.';renderGenerator();return}
- gen.busy=true;gen.error='';gen.warnings=[];gen.status='Reading uploaded files...';renderGenerator();
+ if((gen.text.trim()||gen.drafts.length)&&!confirm('Replace the current source and unsaved drafts with these files? Saved deck cards will not change.'))return;
+ gen.busy=true;gen.cancel=false;gen.error='';gen.warnings=[];gen.status='Reading uploaded files…';renderGenerator();
  const chunks=[];let completed=0;
  try{
   for(const f of files){
-   if(f.size>18*1024*1024){gen.warnings.push(`${f.name}: file exceeds 18 MB and was skipped.`);continue}
-   setGenStatus(`Reading ${f.name} (${completed+1}/${files.length})...`);
+   if(gen.cancel)break;
+   if(f.size>18*1024*1024){gen.warnings.push(f.name+': file exceeds 18 MB and was skipped.');continue}
+   setGenStatus('Reading '+f.name+' ('+(completed+1)+'/'+files.length+')…');
    try{
-    let text='';const ext=f.name.toLowerCase();
+    let text='',ext=f.name.toLowerCase();
     if(f.type.startsWith('image/')||/\.(png|jpe?g|webp|bmp|gif)$/i.test(ext))text=await readImageText(f);
     else if(ext.endsWith('.pdf')||f.type==='application/pdf')text=await readPDFText(f);
     else if(ext.endsWith('.docx'))text=await readDocxText(f);
     else if(/\.(txt|md|csv|tsv)$/i.test(ext)||f.type.startsWith('text/'))text=await f.text();
-    else {gen.warnings.push(`${f.name}: file type is not supported.`);continue}
-    if(text.trim().length<24)gen.warnings.push(`${f.name}: almost no readable text found. Try a sharper, higher-resolution image.`);
-    if(text.trim())chunks.push(text.trim().slice(0,85000));
-   }catch(e){gen.warnings.push(`${f.name}: ${e.message||'could not read file'}`)}
+    else {gen.warnings.push(f.name+': unsupported file type.');continue}
+    if(text.trim())chunks.push(text.trim());else gen.warnings.push(f.name+': no readable text.');
+   }catch(e){gen.warnings.push(f.name+': '+(e.message||'could not read file'))}
    completed++;
   }
-  if(chunks.length){gen.text=(gen.text.trim()?gen.text.trim()+'\n\n':'')+chunks.join('\n\n');gen.text=gen.text.slice(0,160000);const candidate=parseVocabularyEntries(gen.text);const rawLines=gen.text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(candidate.entries.length>=2&&candidate.entries.length<=VOCAB_LIMIT&&candidate.entries.length>=rawLines.length-2&&candidate.entries.some(x=>!x.definition)&&!parseNotes(gen.text).length){gen.drafts=[];gen.error='';gen.status='Vocabulary list imported ('+candidate.entries.length+' terms). Click Generate vocabulary cards to look up English definitions.'}else addGeneratedFromText(files.length===1?files[0].name:`${files.length} files`)}
-  else{gen.error='No readable text was extracted. Try a clearer image, a text PDF, or paste the notes directly.';gen.drafts=[]}
+  if(!gen.cancel&&chunks.length){
+   const text=chunks.join('\n\n');
+   if(text.length>SOURCE_LIMIT){gen.error='Extracted text is too large. Split the files into smaller batches; no text was silently truncated.';gen.status=''}
+   else{gen.text=text;gen.csvHint=files.length===1&&/\.csv$/i.test(files[0].name);gen.source=files.length===1?files[0].name:files.length+' files';gen.drafts=[];gen.dirty=false;gen.page=0;gen.status='Files read. Check the extracted text, then click Generate flashcards.'}
+  }else if(gen.cancel){gen.status='Import cancelled. Previous source and drafts were retained.'}
+  else{gen.error='No readable text was extracted. Try a clearer image, a text PDF, or paste notes.';gen.status=''}
  }finally{
   if(ocrWorker){try{await ocrWorker.terminate()}catch(e){}ocrWorker=null}
-  gen.busy=false;
-  if(gen.warnings.length){gen.status=(gen.status?gen.status+' ':'')+gen.warnings.join(' ')}
-  renderGenerator();
+  gen.busy=false;if(gen.warnings.length)gen.status+=(gen.status?' ':'')+gen.warnings.join(' ');renderGenerator();
  }
 }
 function saveGenerated(){
- if(gen.busy)return;
- const d=getDeck();if(!d)return;
+ if(gen.busy||gen.dirty)return;
+ const d=getDeck();if(!d||d.id!==genDeckId)return;
  const existing=new Set(d.cards.map(c=>draftKey(c.front,c.back)));let added=0,duplicates=0;
  const keep=[];
  for(const dr of gen.drafts){if(!dr.selected){keep.push(dr);continue}
@@ -406,8 +421,8 @@ function saveGenerated(){
   const key=draftKey(f,b);if(existing.has(key)){duplicates++;continue}
   d.cards.push(card(f,b));existing.add(key);added++;
  }
- gen.drafts=keep;
- if(added){session=null;tab='browse';touch();toast(`${added} generated card${added===1?'':'s'} saved to ${d.name}.${duplicates?` ${duplicates} duplicates skipped.`:''}`)}
+ gen.drafts=keep;gen.page=0;
+ if(added){if(!keep.length){gen.text='';gen.csvHint=false;gen.status='';gen.dirty=false}session=null;tab=keep.length?'generate':'browse';touch();toast(`${added} generated card${added===1?'':'s'} saved to ${d.name}.${duplicates?` ${duplicates} duplicates skipped.`:''}`)}
  else{gen.status=duplicates?`All ${duplicates} selected cards already exist in this deck.`:'Select drafts with a question and answer before saving.';renderGenerator()}
 }
 
@@ -459,21 +474,21 @@ function renderBrowse(){const cards=allCards().filter(c=>(c.front+' '+c.back).to
  $('content').innerHTML=`<div class="panel"><div class="browse-head"><div><h2>All flashcards</h2><p style="margin:0">Edit your cards or change their answers at any time.</p></div><div class="browse-tools"><select id="browse-status" aria-label="Filter cards">${[['all','All statuses'],['starred','★ Starred'],['due','Due now'],['new','New'],['learning','Still learning'],['known','Known']].map(([v,label])=>`<option value="${v}" ${browseStatus===v?'selected':''}>${label}</option>`).join('')}</select><input class="search" id="search-cards" aria-label="Search cards" placeholder="Search cards..." value="${esc(filter)}"></div></div><div class="card-list">${rows||'<div class="empty">No matching cards. Create some in Add cards.</div>'}</div></div>`;
 }
 function exportBackup(){const json=JSON.stringify(data,null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studydeck-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);toast('Backup exported. Keep this file safe.')}
-async function restoreBackup(file){try{const parsed=JSON.parse(await file.text());if(!validData(parsed))throw Error('Unsupported backup structure');if(!confirm('Replace all your current classes and cards with this backup? Export first if you need a copy.'))return;data=parsed;data.classes.forEach(c=>{c.id||=uid();c.decks.forEach(d=>{d.id||=uid();d.cards.forEach(cd=>{cd.id||=uid();cd.streak||=0;cd.misses||=0;cd.status||='new';cd.due||=0})})});classId='';deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';tab='study';touch();toast('Backup restored.')}catch(e){toast('Restore failed: '+e.message)}}
-function onAction(action,id){switch(action){case 'select-class':classId=id;deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';render();break;case 'select-deck':setDeck(classId,id);break;case 'tab':tab=id;editing=null;render();break;case 'choose-generation-files':$('generator-files')?.click();break;case 'generate-from-text':addGeneratedFromText('Pasted or edited notes');break;case 'generate-vocabulary':generateVocabularyCards('Vocabulary list');break;case 'save-generated':saveGenerated();break;case 'toggle-all-drafts':{const checked=gen.drafts.every(x=>x.selected);gen.drafts.forEach(x=>x.selected=!checked);renderGenerator();break}case 'remove-draft':gen.drafts=gen.drafts.filter(x=>x.id!==id);renderGenerator();break;case 'start':startSession(id);break;case 'star':toggleStar(id);break;case 'quiz-start':startQuiz();break;case 'quiz-choice':{const q=quiz?.questions[quiz.index];if(q)submitQuizAnswer(q.choices[Number(id)]);break}case 'quiz-next':if(quiz?.results[quiz.index]){quiz.index++;renderQuiz()}break;case 'quiz-accept':{const r=quiz?.results[quiz.index];if(r&&r.type==='written'){r.correct=true;renderQuiz()}break}case 'quiz-end':quiz=null;renderQuiz();break;case 'quiz-retry':{const ids=quiz?.results.filter(r=>!r.correct).map(r=>r.id);if(ids?.length)startQuiz(ids);break}case 'flip':if(session){session.revealed=!session.revealed;renderStudy()}break;case 'grade':grade(id);break;case 'end':session=null;render();break;case 'edit':editing=id;renderBrowse();break;case 'cancel-edit':editing=null;renderBrowse();break;case 'delete':{const c=allCards().find(c=>c.id===id);if(c&&confirm('Delete this card permanently?')){getDeck().cards=getDeck().cards.filter(c=>c.id!==id);editing=null;session=null;quiz=null;touch()}break}case 'remove-image':{const c=allCards().find(c=>c.id===id);if(c){c.image='';touch();toast('Image removed.')}break}}
+async function restoreBackup(file){if(gen.busy){toast('Finish or cancel the current import first.');return}try{const parsed=JSON.parse(await file.text());if(!validData(parsed))throw Error('Unsupported backup structure');if(!confirm('Replace all your current classes and cards with this backup? Export first if you need a copy.'))return;generatorByDeck.clear();genDeckId='';gen=emptyGenerator();data=parsed;data.classes.forEach(c=>{c.id||=uid();c.decks.forEach(d=>{d.id||=uid();d.cards.forEach(cd=>{cd.id||=uid();cd.streak||=0;cd.misses||=0;cd.status||='new';cd.due||=0})})});classId='';deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';tab='study';touch();toast('Backup restored.')}catch(e){toast('Restore failed: '+e.message)}}
+function onAction(action,id){if(gen.busy&&action!=='cancel-generator'){toast('Finish or cancel the current import first.');return}switch(action){case 'cancel-generator':gen.cancel=true;setGenStatus('Cancelling after the current read or lookup finishes…');break;case 'clear-generator':if((!gen.text&&!gen.drafts.length)||confirm('Clear the current source and unsaved drafts?'))resetGenerator();break;case 'draft-prev':gen.page--;renderGenerator();break;case 'draft-next':gen.page++;renderGenerator();break;case 'rename-deck':case 'rename-class':case 'delete-deck':case 'delete-class':manageLibrary(action);break;case 'select-class':classId=id;deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';render();break;case 'select-deck':setDeck(classId,id);break;case 'tab':tab=id;editing=null;render();break;case 'choose-generation-files':$('generator-files')?.click();break;case 'generate-from-text':addGeneratedFromText();break;case 'save-generated':saveGenerated();break;case 'toggle-all-drafts':{const ready=gen.drafts.filter(x=>x.front.trim()&&x.back.trim()),checked=ready.every(x=>x.selected);gen.drafts.forEach(x=>x.selected=!checked&&!!(x.front.trim()&&x.back.trim()));renderGenerator();break}case 'remove-draft':gen.drafts=gen.drafts.filter(x=>x.id!==id);renderGenerator();break;case 'start':startSession(id);break;case 'star':toggleStar(id);break;case 'quiz-start':startQuiz();break;case 'quiz-choice':{const q=quiz?.questions[quiz.index];if(q)submitQuizAnswer(q.choices[Number(id)]);break}case 'quiz-next':if(quiz?.results[quiz.index]){quiz.index++;renderQuiz()}break;case 'quiz-accept':{const r=quiz?.results[quiz.index];if(r&&r.type==='written'){r.correct=true;renderQuiz()}break}case 'quiz-end':quiz=null;renderQuiz();break;case 'quiz-retry':{const ids=quiz?.results.filter(r=>!r.correct).map(r=>r.id);if(ids?.length)startQuiz(ids);break}case 'flip':if(session){session.revealed=!session.revealed;renderStudy()}break;case 'grade':grade(id);break;case 'end':session=null;render();break;case 'edit':editing=id;renderBrowse();break;case 'cancel-edit':editing=null;renderBrowse();break;case 'delete':{const c=allCards().find(c=>c.id===id);if(c&&confirm('Delete this card permanently?')){getDeck().cards=getDeck().cards.filter(c=>c.id!==id);editing=null;session=null;quiz=null;touch()}break}case 'remove-image':{const c=allCards().find(c=>c.id===id);if(c){c.image='';touch();toast('Image removed.')}break}}
 }
-function registerEvents(){document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){e.preventDefault();onAction(b.dataset.action,b.dataset.id)} });document.addEventListener('submit',async e=>{const form=e.target;if(form.id==='quiz-answer-form'){e.preventDefault();submitQuizAnswer(String(new FormData(form).get('answer')||''));return}if(!['new-class-form','new-deck-form','manual-form','notes-form','edit-form'].includes(form.id))return;e.preventDefault();const fd=new FormData(form);if(form.id==='new-class-form'){const name=String(fd.get('name')||'').trim();if(!name)return;const c={id:uid(),name,decks:[]};data.classes.push(c);classId=c.id;deckId='';tab='study';session=null;quiz=null;filter='';browseStatus='all';touch()}
+function registerEvents(){document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){e.preventDefault();onAction(b.dataset.action,b.dataset.id)} });document.addEventListener('submit',async e=>{const form=e.target;if(form.id==='quiz-answer-form'){e.preventDefault();submitQuizAnswer(String(new FormData(form).get('answer')||''));return}if(!['new-class-form','new-deck-form','manual-form','notes-form','edit-form'].includes(form.id))return;e.preventDefault();if(gen.busy){toast('Finish or cancel the current import first.');return}const fd=new FormData(form);if(form.id==='new-class-form'){const name=String(fd.get('name')||'').trim();if(!name)return;const c={id:uid(),name,decks:[]};data.classes.push(c);classId=c.id;deckId='';tab='study';session=null;quiz=null;filter='';browseStatus='all';touch()}
  else if(form.id==='new-deck-form'){const name=String(fd.get('name')||'').trim(),c=getClass();if(!name||!c)return;const d={id:uid(),name,cards:[]};c.decks.push(d);deckId=d.id;session=null;quiz=null;filter='';browseStatus='all';tab='add';touch()}
  else if(form.id==='manual-form'){const front=String(fd.get('front')||'').trim(),back=String(fd.get('back')||'').trim();const file=$('image-input').files[0];if(!front&&!file){toast('Enter a question or select a picture.');return}if(!back){toast('Enter an answer.');return}let img='';if(file)try{img=await compress(file)}catch(e){toast('Could not read image.');return}getDeck().cards.push(card(front,back,img));session=null;touch();toast('Flashcard saved.')}
  else if(form.id==='notes-form'){const txt=String(fd.get('notes')||'').trim();if(txt)addPairs(txt)}
  else if(form.id==='edit-form'){const c=allCards().find(c=>c.id===form.dataset.id);if(c){c.front=String(fd.get('front')||'').trim();c.back=String(fd.get('back')||'').trim();editing=null;touch();toast('Changes saved.')}}});
- document.addEventListener('change',e=>{if(e.target.id==='theme-select'){prefs.theme=e.target.value;savePrefs();applyTheme()}if(e.target.id==='study-shuffle'){prefs.shuffle=e.target.checked;savePrefs()}if(e.target.id==='study-reverse'){prefs.reverse=e.target.checked;savePrefs()}if(e.target.id==='browse-status'){browseStatus=e.target.value;renderBrowse()}if(e.target.id==='quiz-kind')quizKind=e.target.value;if(e.target.id==='quiz-size')quizSize=e.target.value;if(e.target.id==='generator-files'){processGeneratorFiles(Array.from(e.target.files));e.target.value=''}if(e.target.id==='generator-max')gen.max=Number(e.target.value)||150;if(e.target.dataset.draftSelect){const d=gen.drafts.find(x=>x.id===e.target.dataset.draftSelect);if(d)d.selected=e.target.checked;renderGenerator()}if(e.target.id==='bulk-file'){handleFiles(Array.from(e.target.files));e.target.value=''}if(e.target.id==='restore-file'){const f=e.target.files[0];if(f)restoreBackup(f);e.target.value=''}});
- document.addEventListener('input',e=>{if(e.target.id==='generator-text')gen.text=e.target.value;if(e.target.dataset.draftFront){const d=gen.drafts.find(x=>x.id===e.target.dataset.draftFront);if(d)d.front=e.target.value}if(e.target.dataset.draftBack){const d=gen.drafts.find(x=>x.id===e.target.dataset.draftBack);if(d)d.back=e.target.value}if(e.target.id==='search-cards'){filter=e.target.value;const pos=e.target.selectionStart;renderBrowse();const box=$('search-cards');box.focus();box.setSelectionRange(pos,pos)}});
+ document.addEventListener('change',e=>{if(e.target.id==='theme-select'){prefs.theme=e.target.value;savePrefs();applyTheme()}if(e.target.id==='study-shuffle'){prefs.shuffle=e.target.checked;savePrefs()}if(e.target.id==='study-reverse'){prefs.reverse=e.target.checked;savePrefs()}if(e.target.id==='browse-status'){browseStatus=e.target.value;renderBrowse()}if(e.target.id==='quiz-kind')quizKind=e.target.value;if(e.target.id==='quiz-size')quizSize=e.target.value;if(e.target.id==='generator-files'){processGeneratorFiles(Array.from(e.target.files));e.target.value=''}if(e.target.id==='generator-lookup'){gen.lookup=e.target.checked}if(e.target.dataset.draftSelect){const d=gen.drafts.find(x=>x.id===e.target.dataset.draftSelect);if(d)d.selected=e.target.checked;refreshDraftSummary()}if(e.target.id==='bulk-file'){handleFiles(Array.from(e.target.files));e.target.value=''}if(e.target.id==='restore-file'){const f=e.target.files[0];if(f)restoreBackup(f);e.target.value=''}});
+ document.addEventListener('input',e=>{if(e.target.id==='generator-text'){gen.text=e.target.value;changeSource()}if(e.target.dataset.draftFront||e.target.dataset.draftBack){const d=gen.drafts.find(x=>x.id===(e.target.dataset.draftFront||e.target.dataset.draftBack));if(d){if(e.target.dataset.draftFront)d.front=e.target.value;else d.back=e.target.value;const row=e.target.closest('.draft-card');if(row){const incomplete=!d.front.trim()||!d.back.trim();row.classList.toggle('needs-review',incomplete);const label=row.querySelector('.draft-state,.tiny');if(label){label.className=incomplete?'draft-state':'tiny';label.textContent=(incomplete?'Needs review — complete both sides before saving. ':'')+d.source}}growDraft(e.target);refreshDraftSummary()}}if(e.target.id==='search-cards'){filter=e.target.value;const pos=e.target.selectionStart;renderBrowse();const box=$('search-cards');box.focus();box.setSelectionRange(pos,pos)}});
  document.addEventListener('dragover',e=>{const g=e.target.closest('#generator-dropzone');if(g){e.preventDefault();g.classList.add('drag')}const z=e.target.closest('#dropzone');if(z){e.preventDefault();z.classList.add('drag')}});
  document.addEventListener('dragleave',e=>{const g=e.target.closest('#generator-dropzone');if(g)g.classList.remove('drag');const z=e.target.closest('#dropzone');if(z)z.classList.remove('drag')});
  document.addEventListener('drop',e=>{const g=e.target.closest('#generator-dropzone');if(g){e.preventDefault();g.classList.remove('drag');processGeneratorFiles(Array.from(e.dataTransfer.files));return}const z=e.target.closest('#dropzone');if(z){e.preventDefault();z.classList.remove('drag');handleFiles(Array.from(e.dataTransfer.files))}});
- document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement?.id==='generator-dropzone'){$('generator-files')?.click();return}if(session?.queue.length&&tab==='study'&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement.tagName)){if(e.code==='Space'){e.preventDefault();session.revealed=!session.revealed;renderStudy()}else if(session.revealed&&(e.key==='1'||e.key==='2')){e.preventDefault();grade(e.key==='1'?'again':'know')}}});
- $('export-btn').addEventListener('click',exportBackup);$('import-btn').addEventListener('click',()=>$('restore-file').click());
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!gen.busy&&document.activeElement?.id==='generator-dropzone'){$('generator-files')?.click();return}if(session?.queue.length&&tab==='study'&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement.tagName)){if(e.code==='Space'){e.preventDefault();session.revealed=!session.revealed;renderStudy()}else if(session.revealed&&(e.key==='1'||e.key==='2')){e.preventDefault();grade(e.key==='1'?'again':'know')}}});
+ $('export-btn').addEventListener('click',exportBackup);$('import-btn').addEventListener('click',()=>{if(gen.busy){toast('Finish or cancel the current import first.');return}$('restore-file').click()});
 }
 async function boot(){applyTheme();if(systemTheme?.addEventListener)systemTheme.addEventListener('change',()=>{if(prefs.theme==='system')applyTheme()});registerEvents();await openStorage();try{const loaded=storage?await storage.read():null;if(validData(loaded))data=loaded;else if(storage)save()}catch(e){toast('Could not read saved cards. Export is still available.')}chooseFallback();render();if(!storage)toast('Local saving is unavailable in this browser. Export backups to avoid losing cards.')}
 boot();
