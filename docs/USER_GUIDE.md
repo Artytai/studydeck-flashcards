@@ -63,6 +63,18 @@ Select the deck or class and open **⋯ Manage** next to the title. Use **Rename
 
 Open **All cards** to search, filter by status or star, edit, or delete individual cards. Generated cards are regular deck cards; they do not depend on the uploaded source file after saving.
 
+## Share a set with classmates
+
+Select a deck, then click **Share set** beside **Manage**. Click **Copy link** and send it to a classmate. They can open it in a current browser, preview the first cards, select a folder (or create the Shared sets folder), and click **Save copy & study**.
+
+Only the deck title, fronts, backs, and embedded pictures are shared. Stars, review history, class names, and other decks are excluded. The recipient can edit and study their copy without changing your original. If the recipient already has a deck with the same title, StudyDeck gives the imported copy a numbered name.
+
+If a link is too long, cannot be opened in a particular browser, or is truncated by a messaging app, select **Download set file**. Send the `.studydeck.json` file. The recipient opens StudyDeck, selects **Import set** in the top bar, then **Choose set file**. They can also paste a link through Import set rather than navigating to it.
+
+Share links and files can be forwarded by anyone who has them. They are snapshots, not private invitations or synchronized decks, and cannot be revoked after distribution. Do not include information you do not want recipients to retain. No sign-in is required.
+
+**Import set** adds a single deck to your library. **Restore**, by contrast, replaces your entire library from a full backup; do not use Restore for a shared set file.
+
 ## 6. Export, restore, and change devices
 
 Use **Export** to download a JSON backup of your classes, decks, and review history. Use **Restore** to load a backup, but be aware that restore **replaces the current library** rather than merging it. Export the current library before restoring another backup.
