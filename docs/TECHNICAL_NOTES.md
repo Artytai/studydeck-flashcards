@@ -55,12 +55,24 @@ Requests are made from the user's browser, at up to five concurrent requests wit
 
 Dictionary definitions may not match course-specific usage. The app displays the first available definition, including part of speech when provided, and relies on the user to review it. This path uses network access and is distinct from offline rule-based generation from supplied term/definition pairs.
 
+## Portable set sharing
+
+Share set serializes only an allowlisted version-1 payload: `{format: "studydeck-set", version: 1, name, cards: [{front, back, image?}]}`. It omits internal IDs, class folders, other decks, star status, due dates, and review history.
+
+For links, UTF-8 JSON is encoded as base64url in a URL fragment (`#studydeck=1.u.` for plain JSON or `#studydeck=1.g.` for gzip). Native CompressionStream/DecompressionStream is used when available, with an uncompressed-link fallback at creation time. No content is sent to a sharing backend. The fragment is decoded on the recipient's device after storage initialization and the user must confirm importing. The consumed fragment is removed from the address bar after import or dismissal.
+
+Validation rejects unknown formats, missing fields, oversized content, and non-embedded or unsupported image types. Limits are 5,000 cards, 25 MiB of decoded JSON, and approximately 32,000 URL characters; decompression output is bounded. Longer links and image-heavy sets use the single-deck JSON file workflow. Standard full-library backups remain a separate format and use Restore.
+
+Import creates fresh card/deck IDs, resets progress, and appends a new deck to an existing or newly created Shared sets folder. It assigns a numbered suffix on a title collision rather than overwriting a deck. All changes use the original persistence layer. Links/files are portable, unencrypted snapshots and not revocable or automatically updated.
+
+Verification: JavaScript syntax, uncompressed share-link round trips (including Unicode and embedded image data), 150-card sets, oversized uncompressed link fallback, schema validation, fresh-progress imports, name collision handling, and original parser behavior were checked in a simulated browser environment. Native gzip, clipboard, Web Share, file chooser, and the live GitHub Pages interface have not been tested end to end.
+
 ## Security and privacy considerations
 
 - User-entered flashcard content persists locally in the selected browser profile, unless the user exports it.
 - Vocabulary terms searched in the online English dictionary are transmitted to dictionaryapi.dev; supplied definitions, whole notes, and decks are not intentionally sent in the lookup.
 - The app does not intentionally send uploaded notes to a model/API, but third-party scripts and OCR language resources are downloaded over the network.
-- GitHub Pages deployment publishes the **code**, not the user's locally stored cards or notes.
+- GitHub Pages deployment publishes the **code**, not the user's locally stored cards or notes. Sharing explicitly creates a portable copy of the selected deck; anyone with the link or file can read and redistribute its contents.
 - Backups contain the user's study content and may include image data. Handle backup files accordingly.
 - Like any site, browser storage can be cleared and is not a substitute for backups.
 
