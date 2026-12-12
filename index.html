@@ -99,7 +99,7 @@ async function compress(file){return new Promise((resolve,reject)=>{const img=ne
 async function handleFiles(files){if(!getDeck()){toast('Create a deck first.');return}let count=0;for(const file of files){try{if(file.type.startsWith('image/')){const image=await compress(file);getDeck().cards.push(card('What does this image show?','Add your answer here.',image));count++}else if(/\.(txt|md|csv)$/i.test(file.name)||file.type.startsWith('text/')){const t=await file.text(),pairs=parseNotes(t);pairs.forEach(([f,b])=>getDeck().cards.push(card(f,b)));count+=pairs.length}else toast('Unsupported file: '+file.name)}catch(e){toast('Could not import '+file.name)}}if(count){session=null;tab='browse';touch();toast(`Added ${count} card${count===1?'':'s'}. Edit image-card answers in All cards.`)}else toast('No cards imported. Check your file format.')}
 function whenDue(c){if(!c.due||c.due<=now())return 'Due now';const days=Math.ceil((c.due-now())/DAY);return days===1?'Due tomorrow':`Due in ${days} days`}
 /* ---------- Automatic draft flashcard generation (local-first) ---------- */
-const gen={text:'',drafts:[],status:'',error:'',busy:false,max:30,source:'Pasted notes',warnings:[]};
+const gen={text:'',drafts:[],status:'',error:'',busy:false,max:150,source:'Pasted notes',warnings:[]};
 const PDFJS_CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const TESSERACT_CDN='https://cdn.jsdelivr.net/npm/tesseract.js@6/dist/tesseract.min.js';
 const MAMMOTH_CDN='https://cdn.jsdelivr.net/npm/mammoth@1.13.0/mammoth.browser.min.js';
@@ -125,13 +125,13 @@ function renderGenerator(){
   <div class="field"><label>Question / front</label><textarea rows="2" data-draft-front="${esc(d.id)}">${esc(d.front)}</textarea></div>
   <div class="field"><label>Answer / back</label><textarea rows="2" data-draft-back="${esc(d.id)}">${esc(d.back)}</textarea></div>
   <span class="tiny">From ${esc(d.source)}</span></div>`).join('');
- $('content').innerHTML=`<div class="generator-layout"><section class="panel"><div class="gen-heading"><div><h2>Generate flashcards automatically</h2><p>Upload class notes, screenshots, textbook photos, or PDFs. StudyDeck reads the text and turns key facts into editable question-and-answer cards.</p></div><span class="gen-chip">Local generation</span></div>
- <div id="generator-dropzone" class="dropzone generator-drop" tabindex="0" role="button" aria-label="Drop files or choose to generate cards"> <div class="upload-icon">⇧</div><strong>Drop files here or choose files</strong><p>PDF · DOCX · TXT · MD · CSV · PNG · JPG · WEBP</p><input id="generator-files" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,image/*,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><button type="button" class="btn small" data-action="choose-generation-files">Choose files</button></div>
- <div class="field"><label for="generator-text">Or paste your notes / check extracted text</label><textarea id="generator-text" style="min-height:240px" placeholder="Mitosis is cell division that produces two identical daughter cells.\n\nThe mitochondria produce ATP.\n\nPhotosynthesis occurs in chloroplasts.">${esc(gen.text)}</textarea><span class="help">You can edit this text before regenerating. Only the flashcards you save are stored in your deck.</span></div>
- <div class="actionrow"><div class="field" style="margin:0;max-width:155px"><label for="generator-max">Maximum cards</label><select id="generator-max"><option value="10" ${gen.max===10?'selected':''}>10 cards</option><option value="30" ${gen.max===30?'selected':''}>30 cards</option><option value="60" ${gen.max===60?'selected':''}>60 cards</option></select></div><button class="btn primary" type="button" data-action="generate-from-text" ${gen.busy?'disabled':''}>${gen.busy?'Working...':'Generate drafts'}</button></div>
+ $('content').innerHTML=`<div class="generator-layout"><section class="panel"><div class="gen-heading"><div><h2>Generate flashcards automatically</h2><p>Upload notes, screenshots, PDFs, or a vocabulary list of up to 150 unique terms. StudyDeck creates editable flashcards, including definitions for English word lists.</p></div><span class="gen-chip">Local generation</span></div>
+ <div id="generator-dropzone" class="dropzone generator-drop" tabindex="0" role="button" aria-label="Drop files or choose to generate cards"> <div class="upload-icon">⇧</div><strong>Drop files here or choose files</strong><p>PDF · DOCX · TXT · MD · CSV · TSV · PNG · JPG · WEBP</p><input id="generator-files" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.tsv,image/*,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><button type="button" class="btn small" data-action="choose-generation-files">Choose files</button></div>
+ <div class="field"><label for="generator-text">Paste notes or up to 150 vocabulary words / check extracted text</label><textarea id="generator-text" style="min-height:240px" placeholder="Mitosis is cell division that produces two identical daughter cells.\n\nThe mitochondria produce ATP.\n\nPhotosynthesis occurs in chloroplasts.">${esc(gen.text)}</textarea><span class="help">Vocabulary: one English word per line, term: definition, term | definition, or CSV/TSV word + definition columns. You can edit imported text before generating. Only saved cards enter your deck.</span></div>
+ <div class="actionrow"><div class="field" style="margin:0;max-width:155px"><label for="generator-max">Maximum cards</label><select id="generator-max"><option value="10" ${gen.max===10?'selected':''}>10 cards</option><option value="30" ${gen.max===30?'selected':''}>30 cards</option><option value="60" ${gen.max===60?'selected':''}>60 cards</option><option value="100" ${gen.max===100?'selected':''}>100 cards</option><option value="150" ${gen.max===150?'selected':''}>150 cards</option></select></div><button class="btn primary" type="button" data-action="generate-from-text" ${gen.busy?'disabled':''}>${gen.busy?'Working...':'Generate notes drafts'}</button><button class="btn" type="button" data-action="generate-vocabulary" ${gen.busy?'disabled':''}>Generate vocabulary cards (up to 150)</button></div>
  <p id="generator-status" class="gen-status" role="status" aria-live="polite">${esc(gen.status)}</p>
  ${gen.error?`<p class="gen-error">${esc(gen.error)}</p>`:''}
- <div class="preview-note"><b>How it works:</b> The app uses on-device text extraction and rule-based question generation, not a paid AI service. Selectable PDFs are read directly; image files and scanned PDF pages use OCR. The first time these readers are needed, an internet connection is required to load them. Nothing is sent to an AI service. Always check OCR and generated answers for mistakes.</div>
+ <div class="preview-note"><b>How it works:</b> The app uses on-device text extraction and rule-based question generation, not a paid AI service. Selectable PDFs are read directly; image files and scanned PDF pages use OCR. The first time these readers are needed, an internet connection is required to load them. Vocabulary words without definitions use the free online English dictionary (requires internet; words are sent to dictionaryapi.dev). Unavailable definitions remain blank and unselected for you to edit. Nothing is sent to an AI service. Always check OCR and generated answers for mistakes.</div>
  </section><section class="panel gen-result"><div class="browse-head"><div><h2>Review generated cards</h2><p style="margin:0">${drafts.length?`${drafts.length} drafts · ${selected} selected`:'Drafts will appear here for review.'}</p></div>${drafts.length?'<button type="button" class="btn small" data-action="toggle-all-drafts">'+(selected===drafts.length?'Deselect all':'Select all')+'</button>':''}</div>
  <div class="drafts-wrap">${rows||'<div class="gen-placeholder"><div style="font-size:36px">▤</div><h3>Ready when you are</h3><p>Your questions and answers will appear here before being added to the deck.</p></div>'}</div>
  ${drafts.length?`<div class="gen-savebar"><span class="tiny">Review and correct details before saving.</span><button type="button" class="btn primary" data-action="save-generated" ${selected===0||gen.busy?'disabled':''}>Save ${selected} card${selected===1?'':'s'} to deck</button></div>`:''}
@@ -193,6 +193,87 @@ function generateDrafts(text,source,max=30){
  }
  return created;
 }
+
+/* ---------- Bulk vocabulary imports: up to 150 unique terms ---------- */
+const VOCAB_LIMIT=150;
+const DICTIONARY_API='https://api.dictionaryapi.dev/api/v2/entries/en/';
+function parseVocabularyEntries(input){
+ const lines=String(input||'').replace(/\r/g,'').split('\n'),entries=[],seen=new Set();
+ let duplicates=0;
+ function add(term,definition){
+  term=String(term||'').trim().replace(/^[-*•]\s+/,'').replace(/^\d+[.)]\s+/,'').replace(/^["']|["']$/g,'').trim();
+  definition=String(definition||'').trim().replace(/^["']|["']$/g,'').trim();
+  if(!term||term.length>100||/^(?:#|\/\/)/.test(term))return;
+  if(!definition&&(term.length>80||term.split(/\s+/).length>8||/[.!?]$/.test(term)))return;
+  const key=term.toLocaleLowerCase();
+  if(seen.has(key)){duplicates++;return}
+  seen.add(key);
+  entries.push({term,definition});
+ }
+ for(const raw of lines){
+  const line=raw.trim().replace(/^[-*•]\s+/,'').replace(/^\d+[.)]\s+/,'');
+  if(!line||/^#{1,6}\s|^---+$/.test(line))continue;
+  const csv=line.includes(',')?parseCSVLine(line):null;
+  if(csv&&csv.length>=2&&/^(?:term|word|vocabulary|vocab|front|question)$/i.test(csv[0].replace(/["']/g,'').trim())&&/^(?:definition|meaning|answer|back)$/i.test(csv[1].replace(/["']/g,'').trim()))continue;
+  if(/^(?:term|word|vocabulary|vocab)\s*(?:\t|\|)\s*(?:definition|meaning|answer)$/i.test(line))continue;
+  let pair=null,m;
+  if(line.includes('::'))pair=line.split(/\s*::\s*/);
+  else if(line.includes('\t'))pair=line.split(/\t+/);
+  else if(line.includes('|'))pair=line.split(/\s*\|\s*/);
+  else if((m=line.match(/^(.{1,100}?)\s+[–—-]\s+(.+)$/)))pair=[m[1],m[2]];
+  else if((m=line.match(/^(.{1,100}?):\s+(.+)$/)))pair=[m[1],m[2]];
+  else if(csv&&csv.length===2)pair=csv;
+  else if(csv&&csv.length>2&&csv.every(x=>x.trim().length>0&&x.trim().length<=45&&x.trim().split(/\s+/).length<=4)){
+   csv.forEach(x=>add(x,''));continue;
+  }
+  if(pair&&pair.length>=2)add(pair[0],pair.slice(1).join(' | '));
+  else add(line,'');
+ }
+ return {entries,duplicates};
+}
+async function lookupEnglishDefinition(term){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(DICTIONARY_API+encodeURIComponent(term),{signal:controller.signal});
+  if(!response.ok)return '';
+  const results=await response.json();
+  if(!Array.isArray(results))return '';
+  for(const entry of results)for(const meaning of (entry.meanings||[])){
+   const first=(meaning.definitions||[]).find(x=>typeof x.definition==='string'&&x.definition.trim());
+   if(first)return (meaning.partOfSpeech?'('+meaning.partOfSpeech+') ':'')+first.definition.trim();
+  }
+ }catch(e){}
+ finally{clearTimeout(timeout)}
+ return '';
+}
+async function generateVocabularyCards(source='Vocabulary list'){
+ if(gen.busy)return;
+ const parsed=parseVocabularyEntries(gen.text);
+ if(!parsed.entries.length){gen.error='No vocabulary words found. Put one word per line or use word: definition, word | definition, or CSV columns.';gen.status='';renderGenerator();return}
+ if(parsed.entries.length>VOCAB_LIMIT){gen.error='Found '+parsed.entries.length+' unique terms. Upload no more than '+VOCAB_LIMIT+' terms at once; split your list into batches.';gen.status='';renderGenerator();return}
+ gen.busy=true;gen.error='';gen.warnings=[];gen.source=source;
+ const drafts=parsed.entries.map(({term,definition})=>({id:uid(),front:term,back:definition,selected:Boolean(definition),source:definition?'Vocabulary list':'Definition not found — please fill in'}));
+ gen.drafts=drafts;
+ const missing=drafts.filter(d=>!d.back);
+ if(missing.length){
+  gen.status='Looking up English definitions: 0 of '+missing.length+'...';renderGenerator();
+  let cursor=0,complete=0;
+  const workers=Array.from({length:Math.min(5,missing.length)},async()=>{
+   while(cursor<missing.length){
+    const d=missing[cursor++];
+    const meaning=await lookupEnglishDefinition(d.front);
+    if(meaning){d.back=meaning;d.selected=true;d.source='Online English dictionary'}
+    complete++;
+    setGenStatus('Looking up English definitions: '+complete+' of '+missing.length+'...');
+   }
+  });
+  await Promise.all(workers);
+ }
+ const unresolved=drafts.filter(d=>!d.back).length;
+ gen.status='Prepared '+drafts.length+' vocabulary cards.'+(unresolved?' '+unresolved+' definition'+(unresolved===1?' was':'s were')+' not found: fill in the blank answer fields and select those cards.':'')+(parsed.duplicates?' '+parsed.duplicates+' duplicate term'+(parsed.duplicates===1?' was':'s were')+' skipped.':'');
+ gen.busy=false;renderGenerator();
+}
+
 function addGeneratedFromText(source='Pasted notes'){
  const raw=gen.text.trim();if(!raw){gen.error='Paste notes or upload a file first.';renderGenerator();return}
  const created=generateDrafts(raw,source,gen.max);gen.drafts=created;gen.source=source;
@@ -246,14 +327,14 @@ async function processGeneratorFiles(files){
     if(f.type.startsWith('image/')||/\.(png|jpe?g|webp|bmp|gif)$/i.test(ext))text=await readImageText(f);
     else if(ext.endsWith('.pdf')||f.type==='application/pdf')text=await readPDFText(f);
     else if(ext.endsWith('.docx'))text=await readDocxText(f);
-    else if(/\.(txt|md|csv)$/i.test(ext)||f.type.startsWith('text/'))text=await f.text();
+    else if(/\.(txt|md|csv|tsv)$/i.test(ext)||f.type.startsWith('text/'))text=await f.text();
     else {gen.warnings.push(`${f.name}: file type is not supported.`);continue}
     if(text.trim().length<24)gen.warnings.push(`${f.name}: almost no readable text found. Try a sharper, higher-resolution image.`);
     if(text.trim())chunks.push(text.trim().slice(0,85000));
    }catch(e){gen.warnings.push(`${f.name}: ${e.message||'could not read file'}`)}
    completed++;
   }
-  if(chunks.length){gen.text=(gen.text.trim()?gen.text.trim()+'\n\n':'')+chunks.join('\n\n');gen.text=gen.text.slice(0,160000);addGeneratedFromText(files.length===1?files[0].name:`${files.length} files`)}
+  if(chunks.length){gen.text=(gen.text.trim()?gen.text.trim()+'\n\n':'')+chunks.join('\n\n');gen.text=gen.text.slice(0,160000);const candidate=parseVocabularyEntries(gen.text);const rawLines=gen.text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(candidate.entries.length>=2&&candidate.entries.length<=VOCAB_LIMIT&&candidate.entries.length>=rawLines.length-2&&candidate.entries.some(x=>!x.definition)&&!parseNotes(gen.text).length){gen.drafts=[];gen.error='';gen.status='Vocabulary list imported ('+candidate.entries.length+' terms). Click Generate vocabulary cards to look up English definitions.'}else addGeneratedFromText(files.length===1?files[0].name:`${files.length} files`)}
   else{gen.error='No readable text was extracted. Try a clearer image, a text PDF, or paste the notes directly.';gen.drafts=[]}
  }finally{
   if(ocrWorker){try{await ocrWorker.terminate()}catch(e){}ocrWorker=null}
@@ -282,7 +363,7 @@ function renderBrowse(){const cards=allCards().filter(c=>(c.front+' '+c.back).to
 }
 function exportBackup(){const json=JSON.stringify(data,null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studydeck-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);toast('Backup exported. Keep this file safe.')}
 async function restoreBackup(file){try{const parsed=JSON.parse(await file.text());if(!validData(parsed))throw Error('Unsupported backup structure');if(!confirm('Replace all your current classes and cards with this backup? Export first if you need a copy.'))return;data=parsed;data.classes.forEach(c=>{c.id||=uid();c.decks.forEach(d=>{d.id||=uid();d.cards.forEach(cd=>{cd.id||=uid();cd.streak||=0;cd.misses||=0;cd.status||='new';cd.due||=0})})});classId='';deckId='';session=null;editing=null;tab='study';touch();toast('Backup restored.')}catch(e){toast('Restore failed: '+e.message)}}
-function onAction(action,id){switch(action){case 'select-class':classId=id;deckId='';session=null;editing=null;render();break;case 'select-deck':setDeck(classId,id);break;case 'tab':tab=id;editing=null;render();break;case 'choose-generation-files':$('generator-files')?.click();break;case 'generate-from-text':addGeneratedFromText('Pasted or edited notes');break;case 'save-generated':saveGenerated();break;case 'toggle-all-drafts':{const checked=gen.drafts.every(x=>x.selected);gen.drafts.forEach(x=>x.selected=!checked);renderGenerator();break}case 'remove-draft':gen.drafts=gen.drafts.filter(x=>x.id!==id);renderGenerator();break;case 'start':startSession(id);break;case 'flip':if(session){session.revealed=!session.revealed;renderStudy()}break;case 'grade':grade(id);break;case 'end':session=null;render();break;case 'edit':editing=id;renderBrowse();break;case 'cancel-edit':editing=null;renderBrowse();break;case 'delete':{const c=allCards().find(c=>c.id===id);if(c&&confirm('Delete this card permanently?')){getDeck().cards=getDeck().cards.filter(c=>c.id!==id);editing=null;session=null;touch()}break}case 'remove-image':{const c=allCards().find(c=>c.id===id);if(c){c.image='';touch();toast('Image removed.')}break}}
+function onAction(action,id){switch(action){case 'select-class':classId=id;deckId='';session=null;editing=null;render();break;case 'select-deck':setDeck(classId,id);break;case 'tab':tab=id;editing=null;render();break;case 'choose-generation-files':$('generator-files')?.click();break;case 'generate-from-text':addGeneratedFromText('Pasted or edited notes');break;case 'generate-vocabulary':generateVocabularyCards('Vocabulary list');break;case 'save-generated':saveGenerated();break;case 'toggle-all-drafts':{const checked=gen.drafts.every(x=>x.selected);gen.drafts.forEach(x=>x.selected=!checked);renderGenerator();break}case 'remove-draft':gen.drafts=gen.drafts.filter(x=>x.id!==id);renderGenerator();break;case 'start':startSession(id);break;case 'flip':if(session){session.revealed=!session.revealed;renderStudy()}break;case 'grade':grade(id);break;case 'end':session=null;render();break;case 'edit':editing=id;renderBrowse();break;case 'cancel-edit':editing=null;renderBrowse();break;case 'delete':{const c=allCards().find(c=>c.id===id);if(c&&confirm('Delete this card permanently?')){getDeck().cards=getDeck().cards.filter(c=>c.id!==id);editing=null;session=null;touch()}break}case 'remove-image':{const c=allCards().find(c=>c.id===id);if(c){c.image='';touch();toast('Image removed.')}break}}
 }
 function registerEvents(){document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){e.preventDefault();onAction(b.dataset.action,b.dataset.id)} });document.addEventListener('submit',async e=>{const form=e.target;if(!['new-class-form','new-deck-form','manual-form','notes-form','edit-form'].includes(form.id))return;e.preventDefault();const fd=new FormData(form);if(form.id==='new-class-form'){const name=String(fd.get('name')||'').trim();if(!name)return;const c={id:uid(),name,decks:[]};data.classes.push(c);classId=c.id;deckId='';tab='study';session=null;touch()}
  else if(form.id==='new-deck-form'){const name=String(fd.get('name')||'').trim(),c=getClass();if(!name||!c)return;const d={id:uid(),name,cards:[]};c.decks.push(d);deckId=d.id;session=null;tab='add';touch()}
