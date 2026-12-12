@@ -2,7 +2,7 @@
 
 ## 1. Start a class and deck
 
-Open `index.html` or the published GitHub Pages site. Use **New class folder** in the left sidebar for a subject such as Biology, then **New deck name** beneath that class for a topic such as Cell Biology. Select the deck to study or modify it.
+Open `index.html` or the published GitHub Pages site. Use **New class folder** in the left sidebar for a subject such as Biology, then **New deck name** beneath that class for a topic such as Cell Biology. Select the deck to study or modify it. Use the theme selector in the top bar to switch between **Dark mode** (black with muted copper-red accents), **Light mode**, and **System theme**.
 
 ## 2. Add cards manually
 
@@ -19,57 +19,49 @@ The manual file importer accepts `.txt`, `.md`, and `.csv` for card pairs. Uploa
 ## 3. Generate cards automatically
 
 1. Open the desired deck and select **Generate cards**.
-2. Paste lecture notes or upload supported files: PDF, DOCX, TXT, MD, CSV, or images including PNG/JPG/WEBP.
-3. The app extracts text. Check and correct the extracted text in the text area.
-4. Choose a maximum draft count (10, 30, 60, 100, or 150) and click **Generate drafts** if necessary.
-5. Inspect the proposed front and back of each draft. Edit inaccurate wording and deselect unwanted drafts.
-6. Click **Save selected cards to deck** (the button displays the selected count).
+2. Paste notes or upload PDF, DOCX, TXT, MD, CSV, TSV, or readable PNG/JPG/WEBP images.
+3. Check the extracted text. For best results, put one term and full definition in each paragraph or line.
+4. Click the single **Generate flashcards** button. The app automatically recognizes definition sentences, structured pairs, and standalone vocabulary.
+5. Review the cards. Full answers expand to fit; navigate the 12-card pages with Previous/Next. All complete source pairs are selected initially. Incomplete drafts are marked for review.
+6. Edit and select any incomplete cards you want. **Save cards to deck** saves selected complete drafts across all pages. Unselected drafts remain available for further editing.
 
-The card generator is rule-based and may produce few or imperfect cards from disconnected notes, complex formulas, charts, and drawings. For best results, provide complete factual sentences or clear `term: definition` pairs. OCR requires legible images; scanned PDF pages may be slower.
-
-Limits: up to 12 uploaded files per batch, 18 MB per file, and the first 16 pages of each PDF. Only English OCR is configured. Internet access is needed to load document/OCR readers when they are not already available.
-
-## Vocabulary import: up to 150 terms at once
-
-Use **Generate cards** when you have a vocabulary list. You can paste the list or upload TXT, MD, CSV, TSV, DOCX, PDF, or a readable image.
-
-Example input (one term per line):
+Example:
 
 ```text
-evaporation
-photosynthesis
-mitosis
+The Bill of Rights is the first ten amendments to the U.S. Constitution.
+Photosynthesis: Plants convert light energy into chemical energy.
+Osmosis | Movement of water across a selectively permeable membrane.
+Evaporation
 ```
 
-Example input with your own definitions:
+The app keeps full definitions, dates, punctuation and complete case names. It recognizes CSV with a word/definition header, tab-separated pairs, and consecutive Q:/A: lines. Standalone words without answers remain incomplete unless you enable **Look up missing English definitions online**. That optional feature sends only the queried terms to dictionaryapi.dev. Review dictionary meanings against your own course notes.
 
-```text
-evaporation: The process of a liquid turning into vapor
-photosynthesis | Light energy converted into chemical energy
-mitosis - Cell division resulting in two daughter cells
-```
+Unrecognized paragraphs become review drafts with the original passage intact; add a suitable question rather than relying on invented information. This rule-based approach is best for definition lists, not arbitrary lecture transcripts.
 
-CSV with a `word,definition` header and tab-separated term/definition pairs are also supported. Definitions already provided in the file take precedence over dictionary results.
-
-After uploading, click **Generate vocabulary cards (up to 150)**. StudyDeck looks up English dictionary definitions for words without definitions. Lookups require an internet connection and send the searched terms (not your full notes) to dictionaryapi.dev. Unrecognized terms and failed lookups stay blank and unselected. Enter an accurate answer, check the card, then save.
-
-Each batch allows **150 unique vocabulary terms**. A 151-word list is rejected with an error so no terms are silently dropped. Duplicates within a list are skipped. The notes generator's maximum-card selector also offers 150 drafts.
-
-Dictionary meanings can differ from the terminology used in your class, especially for specialized science, legal, or historical terms. Confirm each answer against your lecture notes before saving.
+Limits: 150 entries and 400,000 characters per batch, 12 files, 18 MB per file, and the first 16 pages of each PDF. The app reports over-limit batches instead of silently dropping text or cards. OCR and optional dictionary lookups require internet access. New uploads replace the unsaved source after confirmation; draft sets are kept separate for each deck until the page is closed or reloaded.
 
 ## 4. Study and repeat
 
-Use **Study** for a deck and choose:
+Use **Flashcards** for a deck and choose:
 
 - **Study due cards** to focus on cards scheduled for review.
 - **Study all** to review the complete deck regardless of due date.
 - **Still learning only** to practice cards previously missed.
+- **Starred** to focus on marked cards.
+
+Enable shuffle or reverse direction before beginning a session. Star cards during study or from All cards. Use Space to flip and 1/2 to grade a revealed card when not typing.
 
 Read the question, click to flip, and choose **Know it** or **Still learning**. Missed cards rejoin your active queue. Known cards stay in the deck and return on future days as scheduled.
 
-## 5. Manage a deck
+## Practice tests
 
-Open **All cards** to search, edit, or delete cards. Deleting a card permanently removes its saved review history. Generated cards are regular deck cards; they do not depend on the uploaded source file after saving.
+Choose **Test**, select multiple choice or written answer, and choose 10, 20, or all available questions. Review the score and retry missed questions. Written answers use normalized exact matching, with an option to mark an equivalent answer correct yourself. Test results do not change spaced-review history.
+
+## 5. Manage a deck or class folder
+
+Select the deck or class and open **⋯ Manage** next to the title. Use **Rename deck**, **Delete deck**, **Rename class folder**, or **Delete class folder**. To remove the initial Biology sample, select Biology Basics and choose Delete deck; to remove the entire sample class, choose Delete class folder. Deletion permanently removes the selected cards and review progress and requires confirmation. Export a backup if needed.
+
+Open **All cards** to search, filter by status or star, edit, or delete individual cards. Generated cards are regular deck cards; they do not depend on the uploaded source file after saving.
 
 ## 6. Export, restore, and change devices
 
