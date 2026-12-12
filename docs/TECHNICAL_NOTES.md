@@ -40,9 +40,25 @@ On-demand scripts currently load from:
 
 The code is not bundled, so availability and behavior of those third-party CDNs is outside this repository's control. Live OCR/PDF/DOCX loading was not fully end-to-end verified in the initial version; test on intended browsers before depending on it for coursework.
 
+## Bulk vocabulary generation
+
+The **Generate vocabulary cards** pathway parses a list containing up to **150 unique entries**. It recognizes one term per line, `term: definition`, `term | definition`, `term - definition`, TSV, and CSV (including a `word,definition` header). A file or pasted list with more than 150 unique terms is rejected rather than truncated. Duplicates are removed by case-insensitive term matching.
+
+Terms with user-provided definitions become selected drafts immediately. Missing English definitions are optionally fetched via:
+
+```text
+GET https://api.dictionaryapi.dev/api/v2/entries/en/{encoded_term}
+```
+
+
+Requests are made from the user's browser, at up to five concurrent requests with a 12-second timeout per term. There is no private API key or model in this path. Only the requested term is sent to the external dictionary endpoint; the app does not send whole source notes. If a lookup returns no entry, times out, is blocked, or is rate-limited, the card stays editable but **unselected** until the user supplies a valid answer.
+
+Dictionary definitions may not match course-specific usage. The app displays the first available definition, including part of speech when provided, and relies on the user to review it. This path uses network access and is distinct from offline rule-based generation from supplied term/definition pairs.
+
 ## Security and privacy considerations
 
 - User-entered flashcard content persists locally in the selected browser profile, unless the user exports it.
+- Vocabulary terms searched in the online English dictionary are transmitted to dictionaryapi.dev; supplied definitions, whole notes, and decks are not intentionally sent in the lookup.
 - The app does not intentionally send uploaded notes to a model/API, but third-party scripts and OCR language resources are downloaded over the network.
 - GitHub Pages deployment publishes the **code**, not the user's locally stored cards or notes.
 - Backups contain the user's study content and may include image data. Handle backup files accordingly.
