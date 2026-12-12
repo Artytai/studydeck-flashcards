@@ -5,10 +5,12 @@ A lightweight, local-first flashcard study app inspired by the core flashcard wo
 
 ## Features
 
-- **Class folders and decks:** keep subjects and study sets separate.
+- **Class folders and decks:** create, rename, and delete subjects and sets using the Manage menu. Deletion requires confirmation.
+- **Black theme:** true black background with muted copper highlights, plus light and system theme options. Your preference is saved in your browser.
+- **Practice tests:** multiple-choice and written recall, immediate scoring, and retry missed questions. Star cards, filter by status, shuffle, and reverse flashcards.
 - **Flashcard reviews:** flip each card, then choose **Know it** or **Still learning**. Missed cards repeat within the current study session, and all cards retain their review history for future sessions.
 - **Review scheduling:** known cards return after increasing day-based intervals; missed cards are due again sooner.
-- **Automatic draft generation:** create up to **150 flashcards** in one batch from `.txt`, `.md`, `.csv`, `.tsv`, `.docx`, `.pdf`, images (screenshots or textbook photos), or pasted notes. Vocabulary mode accepts up to 150 unique English words with or without supplied definitions. Preview and edit drafts before saving.
+- **Automatic draft generation:** create up to **150 flashcards** in one batch from `.txt`, `.md`, `.csv`, `.tsv`, `.docx`, `.pdf`, images (screenshots or textbook photos), or pasted notes. One generator recognizes definition sentences, structured pairs, and standalone vocabulary terms. Supplied definitions are preserved; missing English meanings may be looked up only with the optional online lookup enabled. Preview and edit drafts before saving.
 - **Manual editing and importing:** enter cards yourself, import structured question/answer text, edit or delete existing cards, and attach images to cards.
 - **Local data and backups:** saved cards use IndexedDB where available, with a localStorage fallback. Export and restore a JSON backup.
 
@@ -26,17 +28,25 @@ No package installation, build step, or login is required.
 
 ## Generate cards from files
 
-In a deck, open **Generate cards** and drop files, choose files, or paste notes. StudyDeck extracts readable text, proposes question/answer pairs using local rules, and shows editable drafts. You can select which drafts to keep. New cards are inserted into the selected deck without resetting existing cards' review history.
+1. Choose a deck and open **Generate cards**.
+2. Paste notes or upload files. Check extracted text before generation. A new upload replaces the previous unsaved source and drafts only after confirmation.
+3. Click **Generate flashcards**. A single parser recognizes term-definition sentences (including "is" and "are"), explicit separators, CSV/TSV pairs, and bare vocabulary terms.
+4. If you have standalone English words with no definitions, optionally enable **Look up missing English definitions online** before generating. No dictionary requests are made by default.
+5. Review the drafts. Complete both sides of any incomplete cards, select them, and save. Long answers expand, and review is paginated (12 cards per page). The Save button includes selected complete cards from all pages.
 
-### Vocabulary lists (up to 150 words)
+Examples:
 
-1. Upload a `.txt`, `.csv`, `.tsv`, `.md`, `.docx`, `.pdf`, or legible image with vocabulary, or paste a list into the text area.
-2. Enter **one word or term per line**, or provide `term: definition`, `term | definition`, `term - definition`, tab-separated word/definition pairs, or a CSV with `word,definition` headers.
-3. Click **Generate vocabulary cards (up to 150)**. Terms that already have definitions use yours. For terms without definitions, StudyDeck looks up English meanings through the **Free Dictionary API** (internet required). Only lookup words are sent to that API.
-4. Review the draft cards. Terms without a matched definition stay **blank and unselected** so you can fill in the answer instead of receiving an invented definition.
-5. Select and save the cards to your chosen deck. More than **150 unique terms** in a batch produces a clear error; split longer lists.
+```text
+Photosynthesis is the process by which plants convert light energy into chemical energy.
+A long legal case name (1990) is a decision with a complete description, including dates, punctuation, and multiple clauses.
+Osmosis: Movement of water across a selectively permeable membrane.
+Mitosis | Division of a cell into two daughter cells.
+Evaporation
+```
 
-The **Generate notes drafts** option remains available for lecture notes and factual statements. Its maximum-card menu now includes 10, 30, 60, 100, and **150** cards.
+Definitions from your source are preserved without a fixed answer-length cutoff. Unrecognized passages are retained as incomplete review drafts rather than silently discarded; headings and exact duplicate pairs are skipped. There is a 150-entry batch limit. Split larger sources instead of losing entries to truncation.
+
+The parser is deliberately conservative. It is not a language model and does not verify facts or guarantee correct parsing of arbitrary prose, charts, or OCR output.
 
 | File type | Extraction path |
 | --- | --- |
@@ -45,9 +55,9 @@ The **Generate notes drafts** option remains available for lecture notes and fac
 | PDF with selectable text | PDF.js text extraction |
 | Scanned PDF / PNG / JPG / WEBP images | Tesseract.js OCR |
 
-The generation step is **rule-based, not a hosted AI model**. Vocabulary-only lists can additionally request dictionary definitions from [dictionaryapi.dev](https://dictionaryapi.dev/) over HTTPS. Not every term has an entry, especially technical vocabulary, phrases, and proper nouns. Output quality varies; always proofread meanings, extracted text, questions, and answers.
+The generation step is **rule-based, not a hosted AI model**. Standalone vocabulary terms can optionally request dictionary definitions from [dictionaryapi.dev](https://dictionaryapi.dev/) over HTTPS. Not every term has an entry, especially technical vocabulary, phrases, and proper nouns. Output quality varies; always proofread meanings, extracted text, questions, and answers.
 
-To keep memory use manageable, the importer limits files to **12 per batch**, **18 MB each**, and **the first 16 pages per PDF**. The notes generator offers 10, 30, 60, 100, or 150 draft cards. The vocabulary importer accepts at most 150 unique terms per batch. Source text may be truncated on very large inputs.
+To keep memory use manageable, the importer limits files to **12 per batch**, **18 MB each**, and **the first 16 pages per PDF**. The unified generator accepts at most 150 entries and 400,000 characters per batch. Oversized text or entry counts are rejected with a message; the PDF page limit is reported separately.
 
 PDF/DOCX/OCR features load their libraries on demand from external CDNs and may require internet access on first use. The current app does not intentionally upload your notes or flashcards to an AI service. Vocabulary lookups send **only the terms being looked up** to dictionaryapi.dev. CDN requests still contact third-party hosts to fetch library code and OCR language resources.
 
@@ -55,7 +65,7 @@ PDF/DOCX/OCR features load their libraries on demand from external CDNs and may 
 
 - **Know it:** increases the review streak and schedules the card after 1, 3, 7, 14, 30, 60, or 120 days, depending on streak.
 - **Still learning:** resets the streak, schedules a new due time about 10 minutes later, and puts the same card back into the current study session queue.
-- **Study modes:** due cards, all cards, or still-learning cards.
+- **Study modes:** due cards, all cards, still-learning cards, or starred cards. Shuffle and reverse options are available. Practice tests are scored independently of spaced-review history.
 
 This is a simple spaced-review heuristic, not a validated memory-learning algorithm.
 
@@ -88,7 +98,7 @@ GitHub Pages hosts the app itself. It does **not** store or sync the cards saved
 
 ```text
 index.html                          GitHub Pages entry point
-studydeck_auto_generate.html       Original standalone app file
+studydeck_auto_generate.html       Identical standalone app file
 docs/USER_GUIDE.md                 End-user instructions
 docs/TECHNICAL_NOTES.md            Implementation and limitations
 ```
