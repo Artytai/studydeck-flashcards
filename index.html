@@ -79,6 +79,12 @@
 .generator-layout .gen-result{position:static}.drafts-wrap{max-height:none;overflow:visible}.draft-card{padding:17px}.draft-card textarea{min-height:48px;overflow-y:hidden;resize:vertical;line-height:1.55}.draft-card [data-draft-back]{min-height:100px}.draft-card.needs-review{border-color:var(--again)}.draft-card .field label{color:var(--ink)}.draft-state{color:var(--again);font-size:11px;font-weight:700}.draft-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:14px 0;color:var(--muted);font-size:12px}.draft-pages .actionrow{gap:5px}.gen-savebar{position:sticky;bottom:8px;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.gen-savebar .btn{flex-shrink:0}.gen-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.5;margin:13px 0}.gen-check input{accent-color:var(--accent);margin-top:3px}.gen-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gen-actions .btn.primary{flex:1}.source-help{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}.generator-layout .gen-status{color:var(--accent)!important;overflow-wrap:anywhere}.gen-heading h2{font-size:19px}.draft-count{font-variant-numeric:tabular-nums}
 @media(max-width:1180px){.generator-layout{grid-template-columns:1fr}.manage-options{right:0}}
 @media(max-width:560px){.hero{flex-wrap:wrap}.manage-menu{margin:0}.manage-options{left:0;right:auto}.draft-card{padding:12px}.gen-savebar{bottom:5px}}
+
+/* Share and import independent deck copies */
+.deck-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end}.deck-actions .manage-menu{margin:0}
+.share-dialog{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:22px;box-shadow:0 18px 70px #0005}
+.share-dialog::backdrop{background:#0009}.share-dialog h2{font-size:21px;margin:0;letter-spacing:-.4px}.share-dialog p{font-size:13px;color:var(--muted);line-height:1.6}.share-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.share-heading form{margin:0}.share-dialog .share-note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}.share-dialog .share-error{color:var(--again);font-size:13px;font-weight:650}.share-dialog .share-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}.share-dialog .share-meta span{border:1px solid var(--line);border-radius:20px;padding:4px 9px}.share-dialog .field textarea{min-height:80px}.share-dialog .share-preview{display:flex;flex-direction:column;gap:8px;margin:14px 0}.share-dialog .share-preview>div{padding:11px;border:1px solid var(--line);border-radius:9px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}.share-dialog .share-preview strong{display:block;font-size:13px;margin-bottom:4px}.share-dialog .share-preview span{color:var(--muted)}.share-dialog .share-preview img{display:block;max-height:100px;max-width:100%;object-fit:contain;margin:6px 0}.share-dialog .actionrow{margin-top:12px}.share-dialog .field select{background:var(--control)}.share-dialog .share-status{font-size:12px;min-height:18px;color:var(--accent);margin:10px 0 0}.share-dialog .btn[disabled]{opacity:.55}
+@media(max-width:560px){.deck-actions{justify-content:flex-start}.share-dialog{padding:16px}}
 </style>
 </head>
 <body>
@@ -89,15 +95,15 @@
     <div class="side-foot">Local-first study • No account required<br>Back up your cards with Export.</div>
   </aside>
   <main class="main">
-    <div class="topbar"><div id="crumb" class="crumb">Your library</div><div class="top-actions"><select id="theme-select" class="theme-control" aria-label="Color theme"><option value="system">System theme</option><option value="light">Light mode</option><option value="dark">Dark mode</option></select><button id="export-btn" class="btn small" title="Download your decks as JSON">↧ Export</button><button id="import-btn" class="btn small" title="Restore a StudyDeck backup">↥ Restore</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div></div>
+    <div class="topbar"><div id="crumb" class="crumb">Your library</div><div class="top-actions"><select id="theme-select" class="theme-control" aria-label="Color theme"><option value="system">System theme</option><option value="light">Light mode</option><option value="dark">Dark mode</option></select><button class="btn small" data-action="import-shared-set" title="Import a shared flashcard set without replacing your library">↥ Import set</button><button id="export-btn" class="btn small" title="Download your decks as JSON">↧ Export</button><button id="import-btn" class="btn small" title="Restore a StudyDeck backup">↥ Restore</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div></div>
     <div class="hero"><div><div class="eyebrow" id="eyebrow">Daily review</div><h1 id="page-title">Your flashcards</h1><p id="subtitle" class="subtitle">Study a little. Remember more.</p></div><div id="library-manage"></div></div>
     <div id="stats"></div>
     <div id="tabs" class="tabs"></div>
     <div id="content"></div>
-    <div class="footer-note">Images are stored in a reduced-size format to use less space. Data stays in this browser unless you export it. Browser storage can be cleared; export backups regularly.</div>
+    <div class="footer-note">Images are stored in a reduced-size format to use less space. Data stays in this browser unless you export or share it. Browser storage can be cleared; export backups regularly.</div>
   </main>
 </div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title"><div id="share-content"></div></dialog><input id="shared-set-file" type="file" accept=".json,.studydeck,application/json" hidden><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
 const KEY='studydeck_local_v1', DAY=86400000;
@@ -142,7 +148,7 @@ function setDeck(ci,di){classId=ci;deckId=di;session=null;quiz=null;editing=null
 
 function renderManage(c,d){
  const e=$('library-manage');if(!e)return;
- e.innerHTML=c?'<details class="manage-menu"><summary class="btn small" aria-label="Manage class or deck">⋯ Manage</summary><div class="manage-options">'+(d?'<div class="menu-label">Current deck</div><button class="btn small" data-action="rename-deck">Rename deck</button><button class="btn small danger" data-action="delete-deck">Delete deck</button>':'')+'<div class="menu-label">Current class folder</div><button class="btn small" data-action="rename-class">Rename class folder</button><button class="btn small danger" data-action="delete-class">Delete class folder</button></div></details>':'';
+ e.innerHTML=c?'<div class="deck-actions">'+(d?'<button class="btn primary small" data-action="share-set" '+(!d.cards.length?'disabled':'')+'>↗ Share set</button>':'')+'<details class="manage-menu"><summary class="btn small" aria-label="Manage class or deck">⋯ Manage</summary><div class="manage-options">'+(d?'<div class="menu-label">Current deck</div><button class="btn small" data-action="rename-deck">Rename deck</button><button class="btn small danger" data-action="delete-deck">Delete deck</button>':'')+'<div class="menu-label">Current class folder</div><button class="btn small" data-action="rename-class">Rename class folder</button><button class="btn small danger" data-action="delete-class">Delete class folder</button></div></details></div>':'';
 }
 function removeDeck(c,d){
  if(!c||!d||!c.decks.some(x=>x.id===d.id))return false;
@@ -473,24 +479,186 @@ function renderQuiz(){
 function renderBrowse(){const cards=allCards().filter(c=>(c.front+' '+c.back).toLowerCase().includes(filter.toLowerCase())&&(browseStatus==='all'||(browseStatus==='starred'?c.starred:browseStatus==='due'?(!c.due||c.due<=now()):c.status===browseStatus)));let rows=cards.map(c=>`<div class="card-row"><div class="card-col"><strong>Front</strong>${c.image?`<img src="${esc(c.image)}" alt="Card attachment">`:''}${esc(c.front)}<div><span class="pill ${esc(c.status)}">${c.status==='known'?'Know it':c.status==='learning'?'Still learning':'New'} · ${whenDue(c)}</span></div></div><div class="card-col"><strong>Back</strong>${esc(c.back)}</div><div class="actionrow">${starButton(c)}<button class="btn small" data-action="edit" data-id="${esc(c.id)}">Edit</button><button class="btn small danger" data-action="delete" data-id="${esc(c.id)}">Delete</button></div></div>${editing===c.id?`<form class="editbox" id="edit-form" data-id="${esc(c.id)}"><div class="two-col"><div class="field"><label>Front</label><textarea name="front">${esc(c.front)}</textarea></div><div class="field"><label>Back</label><textarea name="back" required>${esc(c.back)}</textarea></div></div><div class="actionrow"><button class="btn primary small">Save changes</button><button type="button" class="btn small" data-action="cancel-edit">Cancel</button>${c.image?'<button type="button" class="btn small danger" data-action="remove-image" data-id="'+esc(c.id)+'">Remove image</button>':''}</div></form>`:''}`).join('');
  $('content').innerHTML=`<div class="panel"><div class="browse-head"><div><h2>All flashcards</h2><p style="margin:0">Edit your cards or change their answers at any time.</p></div><div class="browse-tools"><select id="browse-status" aria-label="Filter cards">${[['all','All statuses'],['starred','★ Starred'],['due','Due now'],['new','New'],['learning','Still learning'],['known','Known']].map(([v,label])=>`<option value="${v}" ${browseStatus===v?'selected':''}>${label}</option>`).join('')}</select><input class="search" id="search-cards" aria-label="Search cards" placeholder="Search cards..." value="${esc(filter)}"></div></div><div class="card-list">${rows||'<div class="empty">No matching cards. Create some in Add cards.</div>'}</div></div>`;
 }
+
+/* ---------- Portable set sharing, without accounts or server storage ---------- */
+const SHARE_FORMAT='studydeck-set',SHARE_VERSION=1,SHARE_HASH='#studydeck=1.',SHARE_MAX_BYTES=25*1024*1024,SHARE_MAX_CARDS=5000,SHARE_MAX_LINK=32000;
+const PUBLIC_APP_URL='https://artytai.github.io/studydeck-flashcards/';
+let shareState=null;
+function validateSharedSet(value){
+ if(!value||value.format!==SHARE_FORMAT||value.version!==SHARE_VERSION||typeof value.name!=='string'||!value.name.trim()||value.name.length>80||!Array.isArray(value.cards)||!value.cards.length||value.cards.length>SHARE_MAX_CARDS)throw Error('Invalid or unsupported StudyDeck set. A set must contain 1–5,000 cards and a valid name.');
+ const cards=value.cards.map((c,i)=>{
+  if(!c||typeof c.front!=='string'||typeof c.back!=='string'||c.front.length>400000||c.back.length>400000)throw Error('Invalid text on card '+(i+1)+'.');
+  const image=c.image??'';
+  if(typeof image!=='string'||(image&&!/^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/.test(image)))throw Error('Unsupported image on card '+(i+1)+'. Only embedded raster images are accepted.');
+  if(!c.front.trim()&&!c.back.trim()&&!image)throw Error('Card '+(i+1)+' is empty.');
+  return {front:c.front,back:c.back,...(image?{image}:{})};
+ });
+ const clean={format:SHARE_FORMAT,version:SHARE_VERSION,name:value.name.trim(),cards};
+ if(new TextEncoder().encode(JSON.stringify(clean)).length>SHARE_MAX_BYTES)throw Error('This set exceeds the 25 MB sharing limit. Split it into smaller sets.');
+ return clean;
+}
+function buildShareSet(deck){
+ if(!deck)throw Error('Select a deck first.');
+ return validateSharedSet({format:SHARE_FORMAT,version:SHARE_VERSION,name:deck.name,cards:deck.cards.map(c=>({front:c.front,back:c.back,...(c.image?{image:c.image}:{})}))});
+}
+function encodeShareBytes(bytes){
+ let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeShareBytes(encoded){
+ if(!/^[A-Za-z0-9_-]+$/.test(encoded)||encoded.length%4===1)throw Error('The shared link is incomplete or invalid.');
+ const base=encoded.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(base+'='.repeat((4-base.length%4)%4));
+ return Uint8Array.from(bin,c=>c.charCodeAt(0));
+}
+async function collectShareStream(stream,limit){
+ const reader=stream.getReader(),chunks=[];let size=0;
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw Error('Shared set is too large. Ask the sender to split it into smaller sets.')}chunks.push(value)}}
+ finally{reader.releaseLock()}
+ const out=new Uint8Array(size);let offset=0;for(const chunk of chunks){out.set(chunk,offset);offset+=chunk.byteLength}return out;
+}
+async function encodeShareHash(payload){
+ const bytes=new TextEncoder().encode(JSON.stringify(validateSharedSet(payload)));
+ let best=null;
+ // Avoid constructing a massive base64 string for image-heavy sets.
+ if(bytes.length<=SHARE_MAX_LINK*3/4){best=SHARE_HASH+'u.'+encodeShareBytes(bytes)}
+ if(typeof CompressionStream==='function'){
+  try{
+   const compressed=await collectShareStream(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip')),SHARE_MAX_LINK*3/4);
+   const packed=SHARE_HASH+'g.'+encodeShareBytes(compressed);
+   if(!best||packed.length<best.length)best=packed;
+  }catch(e){/* Use the portable uncompressed link, or a file for larger sets. */}
+ }
+ return best&&best.length<=SHARE_MAX_LINK?best:'';
+}
+async function decodeShareHash(input){
+ const raw=String(input||'').trim(),pos=raw.indexOf('#'),hash=pos<0?'':raw.slice(pos);
+ if(hash.length>SHARE_MAX_LINK)throw Error('This shared link is too long. Ask the sender for a set file.');
+ if(!hash.startsWith(SHARE_HASH))throw Error('This is not a supported StudyDeck sharing link.');
+ const type=hash.slice(SHARE_HASH.length,SHARE_HASH.length+2);
+ let bytes=decodeShareBytes(hash.slice(SHARE_HASH.length+2));
+ if(type==='g.'){
+  if(typeof DecompressionStream!=='function')throw Error('This browser cannot open compressed links. Update your browser or ask for a set file.');
+  bytes=await collectShareStream(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),SHARE_MAX_BYTES);
+ }else if(type!=='u.')throw Error('Unknown sharing link format.');
+ let parsed;try{parsed=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}catch(e){throw Error('This link could not be decoded. It may have been cut off when copied.')}
+ return validateSharedSet(parsed);
+}
+function shareBaseUrl(){
+ return location.protocol==='https:'?location.origin+location.pathname:PUBLIC_APP_URL;
+}
+function shareDialogHead(title){return '<div class="share-heading"><h2 id="share-title">'+esc(title)+'</h2><form method="dialog"><button class="btn small" aria-label="Close sharing dialog">✕ Close</button></form></div>'}
+function showShareDialog(state){
+ shareState=state;renderShareDialog();const dialog=$('share-dialog');if(!dialog.open)dialog.showModal();
+}
+function shareStatus(message){
+ if(shareState)shareState.status=message;const e=$('share-status');if(e)e.textContent=message;
+}
+function renderShareDialog(){
+ const s=shareState;if(!s)return;
+ let html=shareDialogHead(s.mode==='out'?'Share flashcard set':s.payload?'Import shared set':'Import a set');
+ const status='<p id="share-status" class="share-status" role="status" aria-live="polite">'+esc(s.status||'')+'</p>';
+ if(s.mode==='out'){
+  const p=s.payload;
+  html+='<h3 style="margin:0 0 9px;overflow-wrap:anywhere">'+esc(p.name)+'</h3><div class="share-meta"><span>'+p.cards.length+' cards</span><span>Independent copy</span></div><p>Send the link to a friend. They can open StudyDeck, preview this set, and save their own copy without signing in.</p>';
+  if(s.loading)html+='<div class="share-note">Preparing a compact share link…</div>';
+  else if(s.link)html+='<div class="field"><label for="share-link">Share link</label><textarea id="share-link" readonly rows="3">'+esc(s.link)+'</textarea></div><div class="actionrow"><button class="btn primary" data-action="copy-share-link">Copy link</button>'+(typeof navigator.share==='function'?'<button class="btn" data-action="native-share-link">Share…</button>':'')+'</div>'+(s.link.length>2000?'<p class="share-note">This link is long. Some messaging apps truncate long links; if it does not open, send the set file instead.</p>':'');
+  else html+='<div class="share-note">This set is too large for a reliable link. Download the set file and send it to your friend instead.</div>';
+  html+='<div class="actionrow"><button class="btn" data-action="download-shared-set">↧ Download set file</button></div><p class="share-note"><b>What is shared:</b> the deck title, questions, answers and embedded pictures only. Your stars, review history, class folders and other decks stay private. Anyone with the link or file can read and copy this snapshot. It is not encrypted, cannot be revoked, and does not update when you edit your original.</p>'+status;
+ }else if(s.loading){html+='<p>Reading the shared set…</p>'+status}
+ else if(s.payload){
+  const p=s.payload,preview=p.cards.slice(0,3).map(c=>'<div><strong>'+esc(c.front||'(Image / answer card)')+'</strong>'+(c.image?'<img src="'+esc(c.image)+'" alt="Shared card image">':'')+'<span>'+esc(c.back.length>300?c.back.slice(0,300)+'…':c.back)+'</span></div>').join('');
+  html+='<h3 style="margin:0 0 8px;overflow-wrap:anywhere">'+esc(p.name)+'</h3><div class="share-meta"><span>'+p.cards.length+' cards</span><span>New copy · no review history</span></div><div class="share-preview">'+preview+'</div>'+(p.cards.length>3?'<p class="tiny">Preview: first 3 of '+p.cards.length+' cards. All cards will be imported.</p>':'')+'<div class="field"><label for="shared-destination">Save to class folder</label><select id="shared-destination"><option value="">Shared sets (create if needed)</option>'+data.classes.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===classId?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></div><p>Your existing decks will not be overwritten. Review progress starts fresh.</p><div class="actionrow"><button class="btn primary" data-action="save-shared-copy">Save copy &amp; study</button><button class="btn" data-action="import-shared-set">Import another</button></div>'+status;
+ }else{
+  html+='<p>Open a StudyDeck share link, paste one below, or upload a shared set file. This adds a deck without replacing your existing cards.</p><div class="field"><label for="incoming-share-link">Paste a share link</label><textarea id="incoming-share-link" rows="3" placeholder="https://…/#studydeck=1.…"></textarea></div><div class="actionrow"><button class="btn primary" data-action="read-shared-link">Open link</button><button class="btn" data-action="choose-shared-file">Choose set file</button></div>'+(s.error?'<p class="share-error" role="alert">'+esc(s.error)+'</p>':'')+status;
+ }
+ $('share-content').innerHTML=html;
+}
+async function openShareSet(){
+ try{
+  const payload=buildShareSet(getDeck()),s={mode:'out',payload,loading:true,link:'',status:''};
+  showShareDialog(s);
+  const hash=await encodeShareHash(payload);
+  if(shareState!==s)return;
+  const link=hash?shareBaseUrl()+hash:'';
+  s.link=link.length<=SHARE_MAX_LINK?link:'';s.loading=false;renderShareDialog();
+ }catch(e){if(shareState?.mode==='out'){$('share-dialog').close()}toast(e.message||'Could not prepare the set.')}
+}
+function clearConsumedHash(hash){
+ if(hash&&location.hash===hash){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
+}
+function openImportSet(error='',hash=''){
+ showShareDialog({mode:'in',payload:null,loading:false,error,status:'',hash});
+}
+async function readSharedLink(input,fromHash=''){
+ if(gen.busy){toast('Finish or cancel the current import first.');return}
+ const s={mode:'in',payload:null,loading:true,status:'',hash:fromHash};showShareDialog(s);
+ try{const p=await decodeShareHash(input);if(shareState!==s)return;s.payload=p;s.loading=false;renderShareDialog()}
+ catch(e){if(shareState!==s)return;s.loading=false;s.error=e.message||'Could not read the share link.';renderShareDialog()}
+}
+async function readSharedFile(file){
+ if(gen.busy){toast('Finish or cancel the current import first.');return}
+ if(!file)return;
+ const s={mode:'in',loading:true,payload:null,status:'',hash:shareState?.hash||''};showShareDialog(s);
+ try{if(file.size>SHARE_MAX_BYTES)throw Error('This set file exceeds 25 MB.');const raw=JSON.parse(await file.text());const p=validateSharedSet(raw);if(shareState!==s)return;s.payload=p;s.loading=false;renderShareDialog()}
+ catch(e){if(shareState!==s)return;s.loading=false;s.error=e.message||'Could not read the set file.';renderShareDialog()}
+}
+function uniqueSharedName(folder,name){
+ const exists=n=>folder.decks.some(d=>d.name.toLocaleLowerCase()===n.toLocaleLowerCase());
+ if(!exists(name))return name;for(let i=2;;i++){const suffix=' ('+i+')',candidate=name.slice(0,80-suffix.length)+suffix;if(!exists(candidate))return candidate}
+}
+function importSharedCopy(payload,destination){
+ const p=validateSharedSet(payload);
+ let folder=destination?data.classes.find(c=>c.id===destination):data.classes.find(c=>c.name==='Shared sets');
+ if(destination&&!folder)throw Error('That folder no longer exists. Choose another folder.');
+ if(!folder){folder={id:uid(),name:'Shared sets',decks:[]};data.classes.push(folder)}
+ const deck={id:uid(),name:uniqueSharedName(folder,p.name),cards:p.cards.map(c=>card(c.front,c.back,c.image||''))};
+ folder.decks.push(deck);classId=folder.id;deckId=deck.id;session=null;quiz=null;editing=null;filter='';browseStatus='all';tab='study';touch();return deck;
+}
+function saveSharedCopy(){
+ const s=shareState;if(!s||s.mode!=='in'||!s.payload)return;
+ try{const d=importSharedCopy(s.payload,$('shared-destination').value);clearConsumedHash(s.hash);$('share-dialog').close();toast('Imported '+d.cards.length+' cards into '+d.name+'.')}
+ catch(e){shareStatus(e.message||'Could not import the set.')}
+}
+async function copyShareLink(){
+ const s=shareState;if(!s?.link)return;
+ try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(s.link);if(shareState===s)shareStatus('Link copied. Send it to your friend.')}
+ catch(e){if(shareState!==s)return;const box=$('share-link');box.focus();box.select();shareStatus('Link selected. Use your device’s Copy command.')}
+}
+async function nativeShareLink(){
+ const s=shareState;if(!s?.link)return;
+ try{await navigator.share({title:s.payload.name,text:'Study this flashcard set on StudyDeck',url:s.link})}
+ catch(e){if(e.name!=='AbortError'&&shareState===s)shareStatus('Sharing was unavailable. Use Copy link or download the set file.')}
+}
+function downloadSharedSet(){
+ const s=shareState;if(s?.mode!=='out'||!s.payload)return;
+ const blob=new Blob([JSON.stringify(s.payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=(s.payload.name.replace(/[^\p{L}\p{N}._-]+/gu,'-').replace(/^-+|-+$/g,'')||'flashcards')+'.studydeck.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);shareStatus('Set file downloaded. Send it to a friend; they can use Import set.');
+}
+async function checkIncomingShare(){
+ const hash=location.hash;if(!hash.startsWith('#studydeck='))return;
+ if(gen.busy){toast('A shared set is ready. Finish the current import, then reopen the share link.');return}
+ await readSharedLink(hash,hash);
+}
+
 function exportBackup(){const json=JSON.stringify(data,null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='studydeck-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);toast('Backup exported. Keep this file safe.')}
 async function restoreBackup(file){if(gen.busy){toast('Finish or cancel the current import first.');return}try{const parsed=JSON.parse(await file.text());if(!validData(parsed))throw Error('Unsupported backup structure');if(!confirm('Replace all your current classes and cards with this backup? Export first if you need a copy.'))return;generatorByDeck.clear();genDeckId='';gen=emptyGenerator();data=parsed;data.classes.forEach(c=>{c.id||=uid();c.decks.forEach(d=>{d.id||=uid();d.cards.forEach(cd=>{cd.id||=uid();cd.streak||=0;cd.misses||=0;cd.status||='new';cd.due||=0})})});classId='';deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';tab='study';touch();toast('Backup restored.')}catch(e){toast('Restore failed: '+e.message)}}
-function onAction(action,id){if(gen.busy&&action!=='cancel-generator'){toast('Finish or cancel the current import first.');return}switch(action){case 'cancel-generator':gen.cancel=true;setGenStatus('Cancelling after the current read or lookup finishes…');break;case 'clear-generator':if((!gen.text&&!gen.drafts.length)||confirm('Clear the current source and unsaved drafts?'))resetGenerator();break;case 'draft-prev':gen.page--;renderGenerator();break;case 'draft-next':gen.page++;renderGenerator();break;case 'rename-deck':case 'rename-class':case 'delete-deck':case 'delete-class':manageLibrary(action);break;case 'select-class':classId=id;deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';render();break;case 'select-deck':setDeck(classId,id);break;case 'tab':tab=id;editing=null;render();break;case 'choose-generation-files':$('generator-files')?.click();break;case 'generate-from-text':addGeneratedFromText();break;case 'save-generated':saveGenerated();break;case 'toggle-all-drafts':{const ready=gen.drafts.filter(x=>x.front.trim()&&x.back.trim()),checked=ready.every(x=>x.selected);gen.drafts.forEach(x=>x.selected=!checked&&!!(x.front.trim()&&x.back.trim()));renderGenerator();break}case 'remove-draft':gen.drafts=gen.drafts.filter(x=>x.id!==id);renderGenerator();break;case 'start':startSession(id);break;case 'star':toggleStar(id);break;case 'quiz-start':startQuiz();break;case 'quiz-choice':{const q=quiz?.questions[quiz.index];if(q)submitQuizAnswer(q.choices[Number(id)]);break}case 'quiz-next':if(quiz?.results[quiz.index]){quiz.index++;renderQuiz()}break;case 'quiz-accept':{const r=quiz?.results[quiz.index];if(r&&r.type==='written'){r.correct=true;renderQuiz()}break}case 'quiz-end':quiz=null;renderQuiz();break;case 'quiz-retry':{const ids=quiz?.results.filter(r=>!r.correct).map(r=>r.id);if(ids?.length)startQuiz(ids);break}case 'flip':if(session){session.revealed=!session.revealed;renderStudy()}break;case 'grade':grade(id);break;case 'end':session=null;render();break;case 'edit':editing=id;renderBrowse();break;case 'cancel-edit':editing=null;renderBrowse();break;case 'delete':{const c=allCards().find(c=>c.id===id);if(c&&confirm('Delete this card permanently?')){getDeck().cards=getDeck().cards.filter(c=>c.id!==id);editing=null;session=null;quiz=null;touch()}break}case 'remove-image':{const c=allCards().find(c=>c.id===id);if(c){c.image='';touch();toast('Image removed.')}break}}
+function onAction(action,id){if(gen.busy&&action!=='cancel-generator'){toast('Finish or cancel the current import first.');return}switch(action){case 'share-set':openShareSet();break;case 'import-shared-set':{const hash=shareState?.hash||'';openImportSet('',hash);break}case 'read-shared-link':readSharedLink($('incoming-share-link').value,shareState?.hash||'');break;case 'choose-shared-file':$('shared-set-file').click();break;case 'save-shared-copy':saveSharedCopy();break;case 'copy-share-link':copyShareLink();break;case 'native-share-link':nativeShareLink();break;case 'download-shared-set':downloadSharedSet();break;case 'cancel-generator':gen.cancel=true;setGenStatus('Cancelling after the current read or lookup finishes…');break;case 'clear-generator':if((!gen.text&&!gen.drafts.length)||confirm('Clear the current source and unsaved drafts?'))resetGenerator();break;case 'draft-prev':gen.page--;renderGenerator();break;case 'draft-next':gen.page++;renderGenerator();break;case 'rename-deck':case 'rename-class':case 'delete-deck':case 'delete-class':manageLibrary(action);break;case 'select-class':classId=id;deckId='';session=null;quiz=null;editing=null;filter='';browseStatus='all';render();break;case 'select-deck':setDeck(classId,id);break;case 'tab':tab=id;editing=null;render();break;case 'choose-generation-files':$('generator-files')?.click();break;case 'generate-from-text':addGeneratedFromText();break;case 'save-generated':saveGenerated();break;case 'toggle-all-drafts':{const ready=gen.drafts.filter(x=>x.front.trim()&&x.back.trim()),checked=ready.every(x=>x.selected);gen.drafts.forEach(x=>x.selected=!checked&&!!(x.front.trim()&&x.back.trim()));renderGenerator();break}case 'remove-draft':gen.drafts=gen.drafts.filter(x=>x.id!==id);renderGenerator();break;case 'start':startSession(id);break;case 'star':toggleStar(id);break;case 'quiz-start':startQuiz();break;case 'quiz-choice':{const q=quiz?.questions[quiz.index];if(q)submitQuizAnswer(q.choices[Number(id)]);break}case 'quiz-next':if(quiz?.results[quiz.index]){quiz.index++;renderQuiz()}break;case 'quiz-accept':{const r=quiz?.results[quiz.index];if(r&&r.type==='written'){r.correct=true;renderQuiz()}break}case 'quiz-end':quiz=null;renderQuiz();break;case 'quiz-retry':{const ids=quiz?.results.filter(r=>!r.correct).map(r=>r.id);if(ids?.length)startQuiz(ids);break}case 'flip':if(session){session.revealed=!session.revealed;renderStudy()}break;case 'grade':grade(id);break;case 'end':session=null;render();break;case 'edit':editing=id;renderBrowse();break;case 'cancel-edit':editing=null;renderBrowse();break;case 'delete':{const c=allCards().find(c=>c.id===id);if(c&&confirm('Delete this card permanently?')){getDeck().cards=getDeck().cards.filter(c=>c.id!==id);editing=null;session=null;quiz=null;touch()}break}case 'remove-image':{const c=allCards().find(c=>c.id===id);if(c){c.image='';touch();toast('Image removed.')}break}}
 }
 function registerEvents(){document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){e.preventDefault();onAction(b.dataset.action,b.dataset.id)} });document.addEventListener('submit',async e=>{const form=e.target;if(form.id==='quiz-answer-form'){e.preventDefault();submitQuizAnswer(String(new FormData(form).get('answer')||''));return}if(!['new-class-form','new-deck-form','manual-form','notes-form','edit-form'].includes(form.id))return;e.preventDefault();if(gen.busy){toast('Finish or cancel the current import first.');return}const fd=new FormData(form);if(form.id==='new-class-form'){const name=String(fd.get('name')||'').trim();if(!name)return;const c={id:uid(),name,decks:[]};data.classes.push(c);classId=c.id;deckId='';tab='study';session=null;quiz=null;filter='';browseStatus='all';touch()}
  else if(form.id==='new-deck-form'){const name=String(fd.get('name')||'').trim(),c=getClass();if(!name||!c)return;const d={id:uid(),name,cards:[]};c.decks.push(d);deckId=d.id;session=null;quiz=null;filter='';browseStatus='all';tab='add';touch()}
  else if(form.id==='manual-form'){const front=String(fd.get('front')||'').trim(),back=String(fd.get('back')||'').trim();const file=$('image-input').files[0];if(!front&&!file){toast('Enter a question or select a picture.');return}if(!back){toast('Enter an answer.');return}let img='';if(file)try{img=await compress(file)}catch(e){toast('Could not read image.');return}getDeck().cards.push(card(front,back,img));session=null;touch();toast('Flashcard saved.')}
  else if(form.id==='notes-form'){const txt=String(fd.get('notes')||'').trim();if(txt)addPairs(txt)}
  else if(form.id==='edit-form'){const c=allCards().find(c=>c.id===form.dataset.id);if(c){c.front=String(fd.get('front')||'').trim();c.back=String(fd.get('back')||'').trim();editing=null;touch();toast('Changes saved.')}}});
- document.addEventListener('change',e=>{if(e.target.id==='theme-select'){prefs.theme=e.target.value;savePrefs();applyTheme()}if(e.target.id==='study-shuffle'){prefs.shuffle=e.target.checked;savePrefs()}if(e.target.id==='study-reverse'){prefs.reverse=e.target.checked;savePrefs()}if(e.target.id==='browse-status'){browseStatus=e.target.value;renderBrowse()}if(e.target.id==='quiz-kind')quizKind=e.target.value;if(e.target.id==='quiz-size')quizSize=e.target.value;if(e.target.id==='generator-files'){processGeneratorFiles(Array.from(e.target.files));e.target.value=''}if(e.target.id==='generator-lookup'){gen.lookup=e.target.checked}if(e.target.dataset.draftSelect){const d=gen.drafts.find(x=>x.id===e.target.dataset.draftSelect);if(d)d.selected=e.target.checked;refreshDraftSummary()}if(e.target.id==='bulk-file'){handleFiles(Array.from(e.target.files));e.target.value=''}if(e.target.id==='restore-file'){const f=e.target.files[0];if(f)restoreBackup(f);e.target.value=''}});
+ document.addEventListener('change',e=>{if(e.target.id==='theme-select'){prefs.theme=e.target.value;savePrefs();applyTheme()}if(e.target.id==='study-shuffle'){prefs.shuffle=e.target.checked;savePrefs()}if(e.target.id==='study-reverse'){prefs.reverse=e.target.checked;savePrefs()}if(e.target.id==='browse-status'){browseStatus=e.target.value;renderBrowse()}if(e.target.id==='quiz-kind')quizKind=e.target.value;if(e.target.id==='quiz-size')quizSize=e.target.value;if(e.target.id==='shared-set-file'){const f=e.target.files[0];e.target.value='';if(f)readSharedFile(f)}if(e.target.id==='generator-files'){processGeneratorFiles(Array.from(e.target.files));e.target.value=''}if(e.target.id==='generator-lookup'){gen.lookup=e.target.checked}if(e.target.dataset.draftSelect){const d=gen.drafts.find(x=>x.id===e.target.dataset.draftSelect);if(d)d.selected=e.target.checked;refreshDraftSummary()}if(e.target.id==='bulk-file'){handleFiles(Array.from(e.target.files));e.target.value=''}if(e.target.id==='restore-file'){const f=e.target.files[0];if(f)restoreBackup(f);e.target.value=''}});
  document.addEventListener('input',e=>{if(e.target.id==='generator-text'){gen.text=e.target.value;changeSource()}if(e.target.dataset.draftFront||e.target.dataset.draftBack){const d=gen.drafts.find(x=>x.id===(e.target.dataset.draftFront||e.target.dataset.draftBack));if(d){if(e.target.dataset.draftFront)d.front=e.target.value;else d.back=e.target.value;const row=e.target.closest('.draft-card');if(row){const incomplete=!d.front.trim()||!d.back.trim();row.classList.toggle('needs-review',incomplete);const label=row.querySelector('.draft-state,.tiny');if(label){label.className=incomplete?'draft-state':'tiny';label.textContent=(incomplete?'Needs review — complete both sides before saving. ':'')+d.source}}growDraft(e.target);refreshDraftSummary()}}if(e.target.id==='search-cards'){filter=e.target.value;const pos=e.target.selectionStart;renderBrowse();const box=$('search-cards');box.focus();box.setSelectionRange(pos,pos)}});
  document.addEventListener('dragover',e=>{const g=e.target.closest('#generator-dropzone');if(g){e.preventDefault();g.classList.add('drag')}const z=e.target.closest('#dropzone');if(z){e.preventDefault();z.classList.add('drag')}});
  document.addEventListener('dragleave',e=>{const g=e.target.closest('#generator-dropzone');if(g)g.classList.remove('drag');const z=e.target.closest('#dropzone');if(z)z.classList.remove('drag')});
  document.addEventListener('drop',e=>{const g=e.target.closest('#generator-dropzone');if(g){e.preventDefault();g.classList.remove('drag');processGeneratorFiles(Array.from(e.dataTransfer.files));return}const z=e.target.closest('#dropzone');if(z){e.preventDefault();z.classList.remove('drag');handleFiles(Array.from(e.dataTransfer.files))}});
- document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!gen.busy&&document.activeElement?.id==='generator-dropzone'){$('generator-files')?.click();return}if(session?.queue.length&&tab==='study'&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement.tagName)){if(e.code==='Space'){e.preventDefault();session.revealed=!session.revealed;renderStudy()}else if(session.revealed&&(e.key==='1'||e.key==='2')){e.preventDefault();grade(e.key==='1'?'again':'know')}}});
+ document.addEventListener('keydown',e=>{if($('share-dialog').open)return;if(e.key==='Enter'&&!gen.busy&&document.activeElement?.id==='generator-dropzone'){$('generator-files')?.click();return}if(session?.queue.length&&tab==='study'&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement.tagName)){if(e.code==='Space'){e.preventDefault();session.revealed=!session.revealed;renderStudy()}else if(session.revealed&&(e.key==='1'||e.key==='2')){e.preventDefault();grade(e.key==='1'?'again':'know')}}});
+ $('share-dialog').addEventListener('close',()=>{if($('share-dialog').open)return;clearConsumedHash(shareState?.hash);shareState=null});window.addEventListener('hashchange',checkIncomingShare);
  $('export-btn').addEventListener('click',exportBackup);$('import-btn').addEventListener('click',()=>{if(gen.busy){toast('Finish or cancel the current import first.');return}$('restore-file').click()});
 }
-async function boot(){applyTheme();if(systemTheme?.addEventListener)systemTheme.addEventListener('change',()=>{if(prefs.theme==='system')applyTheme()});registerEvents();await openStorage();try{const loaded=storage?await storage.read():null;if(validData(loaded))data=loaded;else if(storage)save()}catch(e){toast('Could not read saved cards. Export is still available.')}chooseFallback();render();if(!storage)toast('Local saving is unavailable in this browser. Export backups to avoid losing cards.')}
+async function boot(){applyTheme();if(systemTheme?.addEventListener)systemTheme.addEventListener('change',()=>{if(prefs.theme==='system')applyTheme()});registerEvents();await openStorage();try{const loaded=storage?await storage.read():null;if(validData(loaded))data=loaded;else if(storage)save()}catch(e){toast('Could not read saved cards. Export is still available.')}chooseFallback();render();if(!storage)toast('Local saving is unavailable in this browser. Export backups to avoid losing cards.');await checkIncomingShare()}
 boot();
 })();
 </script>
