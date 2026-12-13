@@ -42,33 +42,37 @@ Limits: 150 entries and 400,000 characters per batch, 12 files, 18 MB per file, 
 
 ## 4. Flashcard study methods and keyboard controls
 
-Choose **Flashcards**, then a study method before starting a review:
+Choose **Flashcards**, then a study method before starting:
 
-- **Browse cards** (default): freely flip, go backward or forward, shuffle, play cards automatically, and listen to a side using browser text-to-speech. Browsing does not change your saved grades.
-- **Basic sorting**: mark cards Still learning or Know it. Missed cards return to the active queue.
-- **Spaced repetition**: rate Repeat, Hard, Okay, or Easy. Repeat and Hard schedule another review after about 10 or 30 minutes; Okay uses the existing streak intervals and Easy advances the streak by two with a minimum four-day interval. This is a simple scheduling heuristic, not Quizlet's proprietary algorithm or FSRS.
+- **Basic sorting** (default for new preferences): classify each card once as Still learning or Know it. When the round ends, select Review still learning to practice difficult cards again.
+- **Browse cards**: freely flip, navigate, shuffle, play cards automatically, and listen to either side. Browsing does not change your saved grades.
+- **Spaced repetition**: flip first, then rate Repeat, Hard, Okay, or Easy. Repeat returns the card to the current queue and schedules it after about 10 minutes; Hard schedules another review after about 30 minutes. Okay advances the existing streak intervals; Easy advances the streak by two, with a minimum four-day interval. This is a simple heuristic, not Quizlet's proprietary algorithm or FSRS.
 
-All study methods support all, due, learning, or starred cards, with shuffle and either side first. Use Options / end to choose another study method. Long answers expand instead of being clipped inside a fixed-height card. Ratings can be undone within the active session (up to 100 recent actions).
+Study all, still-learning, or starred cards with your selected method. **Study due** always uses spaced repetition. Shuffle and choose either side first. Ratings can be undone within the active session (up to 100 recent actions).
 
 | Key | Action |
 | --- | --- |
 | Space or F | Flip the flashcard |
-| Left / Right arrow | Previous / next available card |
+| Left / Right arrow (basic sorting) | Still learning / Know it |
+| Shift + Left / Right arrow (basic sorting) | Navigate without grading |
+| Left / Right arrow (browse or spaced) | Previous / next available card |
 | 1 / 2 (basic sorting) | Still learning / Know it |
 | 1 / 2 / 3 / 4 (spaced repetition) | Repeat / Hard / Okay / Easy |
 | S | Star or unstar |
 | A | Read current side aloud |
 | R | Shuffle remaining cards |
-| Z | Undo last rating |
+| Z, U or Backspace | Undo last rating |
 | Esc | Return to study options |
 
-Shortcuts do not intercept typing in forms or a modal. Space retains normal button activation when a different control is focused. Multiple-choice questions in Learn and Test also accept keys 1–4. **Learn** mixes multiple choice with written recall across the deck and lets you retry missed cards. **Match** selects up to six distinct text pairs for a timed matching round. Learn, Test, and Match do not change spaced-review history. Audio depends on browser speech synthesis support.
+Shortcuts do not intercept typing in forms or a sharing modal. In spaced repetition, pressing a rating shortcut before revealing the other side flips the card rather than recording a rating.
+
+**Learn** offers mixed practice, multiple choice, Write and Spell (audio), with retry of missed cards. **Test** offers mixed, multiple-choice, written and true/false questions. Both support starred-only practice and choosing the answer side. Press 1–4 to select an answer and Enter to submit a written response (Shift+Enter inserts a line break). **Match** selects up to six distinct text pairs for a timed round. These three modes do not change spaced-review history. Audio depends on browser speech synthesis support; written answers use normalized text comparison with a manual equivalent-answer override, not AI grading. True/false distractors are generated from other deck answers and may be ambiguous if your cards share equivalent meanings.
 
 ## 5. Manage a deck or class folder
 
 Select the deck or class and open **⋯ Manage** next to the title. Use **Rename deck**, **Delete deck**, **Rename class folder**, or **Delete class folder**. To remove the initial Biology sample, select Biology Basics and choose Delete deck; to remove the entire sample class, choose Delete class folder. Deletion permanently removes the selected cards and review progress and requires confirmation. Export a backup if needed.
 
-Open **All cards** to search, filter by status or star, edit, or delete individual cards. Generated cards are regular deck cards; they do not depend on the uploaded source file after saving.
+Open **All cards** to search, filter by status or star, sort by question A–Z/Z–A, due date, most missed, or newest insertion, and edit or delete individual cards. Sorting the view does not permanently rearrange the deck. Generated cards are regular deck cards; they do not depend on the uploaded source file after saving.
 
 ## Share a set with classmates
 
