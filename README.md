@@ -8,12 +8,36 @@ A lightweight, local-first flashcard study app inspired by the core flashcard wo
 - **Share sets:** copy a share link or download a portable set file. Recipients preview the cards and add their own independent copy without signing in. Only the deck title, questions, answers, and embedded pictures are included; personal progress and other decks stay private.
 - **Class folders and decks:** create, rename, and delete subjects and sets using the Manage menu. Deletion requires confirmation.
 - **Black theme:** true black background with muted copper highlights, plus light and system theme options. Your preference is saved in your browser.
-- **Practice tests:** multiple-choice and written recall, immediate scoring, and retry missed questions. Star cards, filter by status, shuffle, and reverse flashcards.
+- **Study tools:** browse, sort, or use four-rating spaced review; Learn, Test, and Match; keyboard navigation, undo, shuffle, audio, autoplay, starred cards, and reverse direction.
 - **Flashcard reviews:** flip each card, then choose **Know it** or **Still learning**. Missed cards repeat within the current study session, and all cards retain their review history for future sessions.
 - **Review scheduling:** known cards return after increasing day-based intervals; missed cards are due again sooner.
 - **Automatic draft generation:** create up to **150 flashcards** in one batch from `.txt`, `.md`, `.csv`, `.tsv`, `.docx`, `.pdf`, images (screenshots or textbook photos), or pasted notes. One generator recognizes definition sentences, structured pairs, and standalone vocabulary terms. Supplied definitions are preserved; missing English meanings may be looked up only with the optional online lookup enabled. Preview and edit drafts before saving.
 - **Manual editing and importing:** enter cards yourself, import structured question/answer text, edit or delete existing cards, and attach images to cards.
 - **Local data and backups:** saved cards use IndexedDB where available, with a localStorage fallback. Export and restore a JSON backup.
+
+## Flashcard study methods and keyboard controls
+
+Choose **Flashcards**, then a study method before starting a review:
+
+- **Browse cards** (default): freely flip, go backward or forward, shuffle, play cards automatically, and listen to a side using browser text-to-speech. Browsing does not change your saved grades.
+- **Basic sorting**: mark cards Still learning or Know it. Missed cards return to the active queue.
+- **Spaced repetition**: rate Repeat, Hard, Okay, or Easy. Repeat and Hard schedule another review after about 10 or 30 minutes; Okay uses the existing streak intervals and Easy advances the streak by two with a minimum four-day interval. This is a simple scheduling heuristic, not Quizlet's proprietary algorithm or FSRS.
+
+All study methods support all, due, learning, or starred cards, with shuffle and either side first. Use Options / end to choose another study method. Long answers expand instead of being clipped inside a fixed-height card. Ratings can be undone within the active session (up to 100 recent actions).
+
+| Key | Action |
+| --- | --- |
+| Space or F | Flip the flashcard |
+| Left / Right arrow | Previous / next available card |
+| 1 / 2 (basic sorting) | Still learning / Know it |
+| 1 / 2 / 3 / 4 (spaced repetition) | Repeat / Hard / Okay / Easy |
+| S | Star or unstar |
+| A | Read current side aloud |
+| R | Shuffle remaining cards |
+| Z | Undo last rating |
+| Esc | Return to study options |
+
+Shortcuts do not intercept typing in forms or a modal. Space retains normal button activation when a different control is focused. Multiple-choice questions in Learn and Test also accept keys 1–4. **Learn** mixes multiple choice with written recall across the deck and lets you retry missed cards. **Match** selects up to six distinct text pairs for a timed matching round. Learn, Test, and Match do not change spaced-review history. Audio depends on browser speech synthesis support.
 
 ## Run locally
 
