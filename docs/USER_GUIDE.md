@@ -52,7 +52,7 @@ Study all, still-learning, or starred cards with your selected method. **Study d
 
 | Key | Action |
 | --- | --- |
-| Space or F | Flip the flashcard |
+| Up / Down arrow, Space or F | Flip the flashcard |
 | Left / Right arrow (basic sorting) | Still learning / Know it |
 | Shift + Left / Right arrow (basic sorting) | Navigate without grading |
 | Left / Right arrow (browse or spaced) | Previous / next available card |
@@ -62,7 +62,10 @@ Study all, still-learning, or starred cards with your selected method. **Study d
 | A | Read current side aloud |
 | R | Shuffle remaining cards |
 | Z, U or Backspace | Undo last rating |
-| Esc | Return to study options |
+| X | Toggle fullscreen |
+| Esc | Exit fullscreen without ending the study round |
+
+Click **Fullscreen** or press X during a study round to hide the surrounding app. The app requests native browser fullscreen when supported, otherwise it fills the browser viewport. Arrow keys are consumed instead of scrolling the webpage, including held-down arrows. Escape returns to the normal page without resetting the current card, queue or grades. Use **Options / end** to end the round. Long cards can still be scrolled with a mouse or touch.
 
 Shortcuts do not intercept typing in forms or a sharing modal. In spaced repetition, pressing a rating shortcut before revealing the other side flips the card rather than recording a rating.
 
