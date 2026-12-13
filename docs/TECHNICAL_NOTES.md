@@ -76,6 +76,14 @@ Verification: JavaScript syntax, uncompressed share-link round trips (including 
 - Backups contain the user's study content and may include image data. Handle backup files accordingly.
 - Like any site, browser storage can be cleared and is not a substitute for backups.
 
+## Study interaction revision
+
+The flashcard session distinguishes free browsing, basic sorting, and four-rating spaced review. The session maintains a queue and a current index. Flipping updates only the existing card button's face; moving or rating updates the study content rather than rebuilding the entire library. Each rating stores a bounded undo snapshot and persists card metadata through the existing storage layer. Basic sorting appends missed cards; spaced review schedules missed cards for a later session. Browsing, practice tests, and matching never grade cards.
+
+Delegated clicks reject disabled controls and rapid double-click rating events. Keyboard shortcuts work on focused flashcards and do not intercept editable fields, dialogs, modifier combinations, IME composition, or held-key repeat. Autoplay runs a single cancellable timer in browse mode, and is stopped on manual navigation or leaving the study view. Speech synthesis is optional and browser-dependent.
+
+Regression checks exercised all 150 cards, focused-button keyboard navigation, flipping, protection of typing, direct grading, undo restoration, repeat scheduling, mixed Learn questions, Match completion, and the existing source-definition parser. Tests used simulated DOM/storage, not a live browser. The intermittent user-reported click issue was not reproduced in their actual browser, so the revision addresses identifiable causes rather than claiming every browser-specific bug is resolved. Browser audio, autoplay timing, real-device touch behavior, and live deployment still need end-to-end verification.
+
 ## Verification and limitations
 
 The current revision passed a 100-entry real-world definition-list regression test, comparing all parsed term and answer strings with the supplied source, plus mixed-format, 150-entry, save, deck isolation, delete-folder/delete-deck, and theme checks in a simulated DOM. The original user notes were not committed. Visual browser testing, live OCR and external dictionary network behavior were not fully verified. The parser remains heuristic: arbitrary prose or wrapped OCR may require review and editing. Unsaved drafts are session-only; saved cards retain the existing IndexedDB schema.
