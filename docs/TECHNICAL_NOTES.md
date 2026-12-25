@@ -51,7 +51,7 @@ GET https://api.dictionaryapi.dev/api/v2/entries/en/{encoded_term}
 ```
 
 
-Requests are made from the user's browser, at up to five concurrent requests with a 12-second timeout per term. Cancellation stops new requests after the current requests finish. There is no private API key or model in this path. Only the requested term is sent to the external dictionary endpoint; the app does not send whole source notes. If a lookup returns no entry, times out, is blocked, or is rate-limited, the card stays editable but **unselected** until the user supplies a valid answer.
+Requests are made from the user's browser, at up to five concurrent requests with a 12-second timeout per term. Cancellation aborts active dictionary requests immediately or stops new file reads after the current read finishes. There is no private API key or model in this path. Only the requested term is sent to the external dictionary endpoint; the app does not send whole source notes. If a lookup returns no entry, times out, is blocked, or is rate-limited, the card stays editable but **unselected** until the user supplies a valid answer.
 
 Dictionary definitions may not match course-specific usage. The app displays the first available definition, including part of speech when provided, and relies on the user to review it. This path uses network access and is distinct from offline rule-based generation from supplied term/definition pairs.
 

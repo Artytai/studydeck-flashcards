@@ -19,23 +19,26 @@ A lightweight, local-first flashcard study app inspired by the core flashcard wo
 
 Choose **Flashcards**, then a study method before starting a review:
 
-- **Browse cards** (default): freely flip, go backward or forward, shuffle, play cards automatically, and listen to a side using browser text-to-speech. Browsing does not change your saved grades.
-- **Basic sorting**: mark cards Still learning or Know it. Missed cards return to the active queue.
-- **Spaced repetition**: rate Repeat, Hard, Okay, or Easy. Repeat and Hard schedule another review after about 10 or 30 minutes; Okay uses the existing streak intervals and Easy advances the streak by two with a minimum four-day interval. This is a simple scheduling heuristic, not Quizlet's proprietary algorithm or FSRS.
+- **Basic sorting** (default): mark cards Still learning or Know it to sort through the deck in one pass. After the round, choose **Review still learning** to practice missed cards again.
+- **Browse cards**: freely flip, go backward or forward, shuffle, play cards automatically, and listen to a side using browser text-to-speech. Browsing does not change your saved grades.
+- **Spaced repetition**: rate Repeat, Hard, Okay, or Easy with live next-review interval previews on each button. Repeat returns the card to the current queue and schedules another review after about 10 minutes; Hard schedules it after about 30 minutes. Okay uses the existing streak intervals and Easy advances the streak by two with a minimum four-day interval. This is a simple scheduling heuristic, not Quizlet's proprietary algorithm or FSRS.
 
 All study methods support all, due, learning, or starred cards, with shuffle and either side first. Use Options / end to choose another study method. Long answers expand instead of being clipped inside a fixed-height card. Ratings can be undone within the active session (up to 100 recent actions).
 
 | Key | Action |
 | --- | --- |
-| Space or F | Flip the flashcard |
-| Left / Right arrow | Previous / next available card |
+| Up / Down arrow, Space, or F | Flip the flashcard |
+| Left / Right arrow (basic sorting) | Still learning / Know it |
+| Shift + Left / Right arrow (basic sorting) | Previous / next card without grading |
+| Left / Right arrow (browse or spaced) | Previous / next available card |
 | 1 / 2 (basic sorting) | Still learning / Know it |
 | 1 / 2 / 3 / 4 (spaced repetition) | Repeat / Hard / Okay / Easy |
 | S | Star or unstar |
 | A | Read current side aloud |
 | R | Shuffle remaining cards |
-| Z | Undo last rating |
-| Esc | Return to study options |
+| Z, U, or Backspace | Undo last rating |
+| X | Toggle fullscreen |
+| Esc | Exit fullscreen (or close open menu / card editor) |
 
 Shortcuts do not intercept typing in forms or a modal. Space retains normal button activation when a different control is focused. Multiple-choice questions in Learn and Test also accept keys 1–4. **Learn** mixes multiple choice with written recall across the deck and lets you retry missed cards. **Match** selects up to six distinct text pairs for a timed matching round. Learn, Test, and Match do not change spaced-review history. Audio depends on browser speech synthesis support.
 
